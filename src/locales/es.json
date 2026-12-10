@@ -121,7 +121,7 @@
   },
   "webAccess": {
     "navLabel": "Acceso web de VivaPantry",
-    "openWeb": "Estado del acceso web",
+    "openWeb": "App web",
     "signIn": "Iniciar sesión",
     "createAccount": "Crear cuenta"
   },
@@ -136,22 +136,22 @@
     "newPasswordLabel": "Nueva contraseña",
     "newPasswordPlaceholder": "Al menos 8 caracteres",
     "app": {
-      "title": "Acceso web de VivaPantry",
-      "description": "Información sobre el acceso a la app web de VivaPantry.",
-      "heading": "El acceso completo desde la web se está preparando",
-      "text": "Esta página está reservada para el acceso web de VivaPantry. Usa la app móvil para la experiencia completa mientras se prepara la app web autenticada."
+      "title": "Abrir la app web",
+      "description": "Usa VivaPantry en tu navegador. En la pantalla de bienvenida, elige «I already have an account» para iniciar sesión o «Get Started» para registrarte.",
+      "heading": "Abrir la app web",
+      "text": "Usa VivaPantry en tu navegador. En la pantalla de bienvenida, elige «I already have an account» para iniciar sesión o «Get Started» para registrarte."
     },
     "signIn": {
-      "title": "Iniciar sesión | VivaPantry",
-      "description": "Estado del acceso web a la cuenta VivaPantry.",
-      "heading": "El inicio de sesión web aún no está disponible",
-      "text": "El inicio de sesión completo desde el navegador todavía no se lanzó en este sitio público. Puedes restablecer tu contraseña aquí, usar la app móvil para la experiencia completa o contactar soporte para ayuda con tu cuenta."
+      "title": "Inicia sesión en VivaPantry Web",
+      "description": "Abre la app web y elige «I already have an account» en la pantalla de bienvenida.",
+      "heading": "Inicia sesión en VivaPantry Web",
+      "text": "Abre la app web y elige «I already have an account» en la pantalla de bienvenida."
     },
     "createAccount": {
-      "title": "Crear cuenta | VivaPantry",
-      "description": "Estado de la configuración de cuenta VivaPantry.",
-      "heading": "La creación de cuenta web aún no está disponible",
-      "text": "La creación de cuenta se maneja actualmente en la app móvil mientras se prepara el acceso web dedicado. Contacta soporte si te interesa el acceso web o necesitas ayuda con tu cuenta."
+      "title": "Crea una cuenta de VivaPantry",
+      "description": "Abre la app web y elige «Get Started» en la pantalla de bienvenida para registrarte.",
+      "heading": "Crea una cuenta de VivaPantry",
+      "text": "Abre la app web y elige «Get Started» en la pantalla de bienvenida para registrarte."
     },
     "resetPasswordPage": {
       "title": "Restablecer contraseña | VivaPantry",
@@ -178,7 +178,8 @@
       "updatingMessage": "Actualizando contraseña...",
       "successMessage": "Tu contraseña se actualizó. Puedes volver al acceso de cuenta de VivaPantry.",
       "failureMessage": "No se pudo actualizar la contraseña."
-    }
+    },
+    "openApp": "Abrir la app web"
   },
   "privacy": {
     "eyebrow": "Política de Privacidad",
@@ -201,8 +202,7 @@
       "Planifica comidas con IA según tu despensa y las preferencias de tu hogar.",
       "Escanea hasta 50 recibos por hogar al mes para registrar compras y precios."
     ],
-    "plannedTitle": "Funciones y acceso previstos",
-    "plannedText": "El acceso completo desde el navegador está en preparación. Aún no se ha confirmado cuándo estará disponible en iOS.",
+    "plannedTitle": "Función prevista",
     "billingTitle": "Precios y facturación",
     "note": "Antes de suscribirte, confirma en tu tienda de apps el precio vigente, los periodos de prueba disponibles, las condiciones de renovación y los detalles de facturación. La tienda gestiona las cancelaciones y los reembolsos según sus políticas. La disponibilidad puede variar por región y versión de la app.",
     "voiceNote": "Las compras por voz están previstas para una futura actualización de la app. Cada cuenta tendrá dos usos gratuitos en total. Después, el hogar al que pertenece la lista necesitará Premium. Cada grabación tendrá un límite de 60 segundos."

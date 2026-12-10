@@ -16,14 +16,15 @@ const ogImage = `${siteUrl}${logoPath}`;
 const appVersion = '1.0.2';
 const androidPackage = 'com.riaan.vivapantry';
 const currentYear = new Date().getFullYear();
-const webAccessRoutes = {
-  app: '/app/',
-  signIn: '/app/sign-in/',
-  createAccount: '/app/create-account/',
-  resetPassword: '/reset-password/',
-  updatePassword: '/update-password/',
+const webAppEntry = '/app/sign-in/';
+const utilityRoutes = {
+  app: 'app/',
+  signIn: 'sign-in/',
+  createAccount: 'create-account/',
+  resetPassword: 'reset-password/',
+  updatePassword: 'update-password/',
 };
-// Temporary static pages keep public CTAs from 404ing until the authenticated Expo Web app has dedicated hosting.
+const utilityPathFor = (locale, key) => `/${locale === 'en' ? '' : `${locale}/`}${utilityRoutes[key]}`;
 const locales = {
   en: {
     folder: 'en',
@@ -193,6 +194,7 @@ ${schema}</head>
         .join('\n      ')}
     </nav>
     </details>
+    <a class="app-cta" href="${webAppEntry}">${esc(data.webAccess.openWeb)}</a>
     <a class="app-cta header-action primary" href="${accessHref}" aria-description="${attr(data.access.note)}">${esc(data.access.label)}</a>
   </header>
   <main id="main" tabindex="-1">
@@ -206,7 +208,8 @@ ${body}
       <a href="${hrefFor(locale, 'terms')}">${esc(data.footer.terms)}</a>
       <a href="${hrefFor(locale, 'support')}">${esc(data.footer.support)}</a>
       <a href="${hrefFor(locale, 'delete-account')}">${esc(data.footer.deleteAccount)}</a>
-      <a href="${webAccessRoutes.signIn}">${esc(data.webAccess.signIn)}</a>
+      <a href="${utilityPathFor(locale, 'signIn')}">${esc(data.webAccess.signIn)}</a>
+      <a href="${utilityPathFor(locale, 'createAccount')}">${esc(data.webAccess.createAccount)}</a>
     </nav>
     <p><a href="mailto:${supportEmail}">${supportEmail}</a></p>
     <p>${formatCopyright(data.footer.copyright)}</p>
@@ -385,7 +388,6 @@ function pricingBody(locale) {
     <div class="content-section pricing-note">
       <section>
         <h2>${esc(t.plannedTitle)}</h2>
-        <p>${esc(t.plannedText)}</p>
         <p>${esc(t.voiceNote)}</p>
       </section>
       <section>
@@ -530,19 +532,6 @@ function writeCanonicalPages() {
 }
 
 function writeUtilityPages() {
-  const utilityLocalePaths = {
-    en: '',
-    es: 'es/',
-    'pt-BR': 'pt-BR/',
-  };
-  const utilityRoutes = {
-    app: 'app/',
-    signIn: 'sign-in/',
-    createAccount: 'create-account/',
-    resetPassword: 'reset-password/',
-    updatePassword: 'update-password/',
-  };
-  const utilityPathFor = (locale, key) => `/${utilityLocalePaths[locale]}${utilityRoutes[key]}`;
   const utilityLanguageLinks = (currentLocale, key) => Object.keys(locales)
     .map((code) => {
       const active = code === currentLocale ? ' aria-current="true"' : '';
@@ -594,50 +583,30 @@ ${scriptHtml}</body>
 `;
   };
 
-  const accessPages = [
-    {
-      key: 'app',
-      subject: 'VivaPantry web access',
-      actions: (t) => [
-        { kind: 'primary', href: `mailto:${supportEmail}?subject=VivaPantry%20web%20access`, label: t.contactSupport },
-        { href: '/', label: t.backHome },
-      ],
-    },
-    {
-      key: 'signIn',
-      actions: (t, locale) => [
-        { kind: 'primary', href: utilityPathFor(locale, 'resetPassword'), label: t.resetPassword },
-        { href: `mailto:${supportEmail}?subject=VivaPantry%20account%20access`, label: t.contactSupport },
-      ],
-    },
-    {
-      key: 'createAccount',
-      actions: (t) => [
-        { kind: 'primary', href: `mailto:${supportEmail}?subject=VivaPantry%20account%20access`, label: t.contactSupport },
-        { href: '/', label: t.backHome },
-      ],
-    },
-  ];
+  const accessPages = ['app', 'signIn', 'createAccount'];
 
   for (const locale of Object.keys(locales)) {
     const t = locales[locale].data.accountAccess;
 
-    for (const page of accessPages) {
-      const copy = t[page.key];
-      writePage(`${utilityLocalePaths[locale]}${utilityRoutes[page.key]}index.html`, utilityLayout({
+    for (const key of accessPages) {
+      const copy = t[key];
+      const helpAction = key === 'signIn'
+        ? { href: utilityPathFor(locale, 'resetPassword'), label: t.resetPassword }
+        : { href: hrefFor(locale, 'support'), label: t.contactSupport };
+      writePage(`${utilityPathFor(locale, key).slice(1)}index.html`, utilityLayout({
         locale,
-        key: page.key,
+        key,
         title: copy.title,
         description: copy.description,
         eyebrow: t.eyebrow,
         heading: copy.heading,
         text: copy.text,
-        actions: page.actions(t, locale),
+        actions: [{ kind: 'primary', href: webAppEntry, label: t.openApp }, helpAction],
       }));
     }
 
     const resetCopy = t.resetPasswordPage;
-    writePage(`${utilityLocalePaths[locale]}${utilityRoutes.resetPassword}index.html`, utilityLayout({
+    writePage(`${utilityPathFor(locale, 'resetPassword').slice(1)}index.html`, utilityLayout({
       locale,
       key: 'resetPassword',
       title: resetCopy.title,
@@ -659,7 +628,7 @@ ${scriptHtml}</body>
     }));
 
     const updateCopy = t.updatePasswordPage;
-    writePage(`${utilityLocalePaths[locale]}${utilityRoutes.updatePassword}index.html`, utilityLayout({
+    writePage(`${utilityPathFor(locale, 'updatePassword').slice(1)}index.html`, utilityLayout({
       locale,
       key: 'updatePassword',
       title: updateCopy.title,

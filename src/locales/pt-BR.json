@@ -121,7 +121,7 @@
   },
   "webAccess": {
     "navLabel": "Acesso web do VivaPantry",
-    "openWeb": "Status do acesso web",
+    "openWeb": "App web",
     "signIn": "Entrar",
     "createAccount": "Criar conta"
   },
@@ -136,22 +136,22 @@
     "newPasswordLabel": "Nova senha",
     "newPasswordPlaceholder": "Pelo menos 8 caracteres",
     "app": {
-      "title": "Acesso web do VivaPantry",
-      "description": "Informações sobre acesso ao app web do VivaPantry.",
-      "heading": "O acesso completo pelo navegador está sendo preparado",
-      "text": "Esta página está reservada para o acesso web do VivaPantry. Use o app móvel para a experiência completa enquanto o app web autenticado é preparado."
+      "title": "Abrir app web",
+      "description": "Use o VivaPantry no navegador. Na tela de boas-vindas, escolha “I already have an account” para entrar ou “Get Started” para se cadastrar.",
+      "heading": "Abrir app web",
+      "text": "Use o VivaPantry no navegador. Na tela de boas-vindas, escolha “I already have an account” para entrar ou “Get Started” para se cadastrar."
     },
     "signIn": {
-      "title": "Entrar | VivaPantry",
-      "description": "Status do acesso web à conta VivaPantry.",
-      "heading": "O login pela web ainda não está disponível",
-      "text": "O login completo pelo navegador ainda não foi lançado neste site público. Você pode redefinir sua senha aqui, usar o app móvel para a experiência completa ou falar com o suporte para ajuda com a conta."
+      "title": "Entre no VivaPantry Web",
+      "description": "Abra o app web e escolha “I already have an account” na tela de boas-vindas.",
+      "heading": "Entre no VivaPantry Web",
+      "text": "Abra o app web e escolha “I already have an account” na tela de boas-vindas."
     },
     "createAccount": {
-      "title": "Criar conta | VivaPantry",
-      "description": "Status da configuração de conta VivaPantry.",
-      "heading": "A criação de conta pela web ainda não está disponível",
-      "text": "A criação de conta é feita atualmente no app móvel enquanto o acesso web dedicado é preparado. Fale com o suporte se tiver interesse no acesso web ou precisar de ajuda com sua conta."
+      "title": "Crie uma conta no VivaPantry",
+      "description": "Abra o app web e escolha “Get Started” na tela de boas-vindas para se cadastrar.",
+      "heading": "Crie uma conta no VivaPantry",
+      "text": "Abra o app web e escolha “Get Started” na tela de boas-vindas para se cadastrar."
     },
     "resetPasswordPage": {
       "title": "Redefinir senha | VivaPantry",
@@ -178,7 +178,8 @@
       "updatingMessage": "Atualizando senha...",
       "successMessage": "Sua senha foi atualizada. Você pode voltar ao acesso da conta VivaPantry.",
       "failureMessage": "Não foi possível atualizar a senha."
-    }
+    },
+    "openApp": "Abrir app web"
   },
   "privacy": {
     "eyebrow": "Política de Privacidade",
@@ -201,8 +202,7 @@
       "Planeje refeições com IA com base na sua despensa e nas preferências da casa.",
       "Leia até 50 notas fiscais por mês por casa para registrar compras e preços."
     ],
-    "plannedTitle": "Recursos e acesso em preparação",
-    "plannedText": "O acesso completo pelo navegador está em preparação. A previsão de lançamento no iOS ainda não foi confirmada.",
+    "plannedTitle": "Recurso em preparação",
     "billingTitle": "Preços e cobrança",
     "note": "Antes de assinar, confira na sua loja de aplicativos os preços atuais, eventuais períodos de teste, as condições de renovação e os detalhes de cobrança. A loja gerencia cancelamentos e reembolsos conforme suas políticas. A disponibilidade pode variar conforme a região e a versão do app.",
     "voiceNote": "As compras por voz estão previstas para uma futura atualização do app. Cada conta terá dois usos gratuitos no total. Depois, a casa à qual a lista pertence precisará do Premium. Cada gravação terá limite de 60 segundos."

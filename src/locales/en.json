@@ -121,7 +121,7 @@
   },
   "webAccess": {
     "navLabel": "VivaPantry web access",
-    "openWeb": "Web access status",
+    "openWeb": "Web app",
     "signIn": "Sign in",
     "createAccount": "Sign up"
   },
@@ -136,22 +136,22 @@
     "newPasswordLabel": "New password",
     "newPasswordPlaceholder": "At least 8 characters",
     "app": {
-      "title": "VivaPantry web access",
-      "description": "VivaPantry web app access information.",
-      "heading": "Full web app access is being prepared",
-      "text": "This page is reserved for VivaPantry web access. Use the mobile app for the full experience while the authenticated web app is being prepared."
+      "title": "Open the web app",
+      "description": "Use VivaPantry in your browser. On the welcome screen, choose “I already have an account” to sign in or “Get Started” to register.",
+      "heading": "Open the web app",
+      "text": "Use VivaPantry in your browser. On the welcome screen, choose “I already have an account” to sign in or “Get Started” to register."
     },
     "signIn": {
-      "title": "Sign in | VivaPantry",
-      "description": "VivaPantry web account access status.",
-      "heading": "Web sign-in is not available yet",
-      "text": "Full browser sign-in is not launched on this public site yet. You can reset your password here, use the mobile app for the full experience, or contact support for account help."
+      "title": "Sign in to VivaPantry Web",
+      "description": "Open the web app and choose “I already have an account” on the welcome screen.",
+      "heading": "Sign in to VivaPantry Web",
+      "text": "Open the web app and choose “I already have an account” on the welcome screen."
     },
     "createAccount": {
-      "title": "Sign up | VivaPantry",
-      "description": "VivaPantry account setup status.",
-      "heading": "Web account creation is not available yet",
-      "text": "Account creation is currently handled in the mobile app while dedicated web access is being prepared. Contact support if you are interested in web access or need help with your account."
+      "title": "Create a VivaPantry account",
+      "description": "Open the web app and choose “Get Started” on the welcome screen to register.",
+      "heading": "Create a VivaPantry account",
+      "text": "Open the web app and choose “Get Started” on the welcome screen to register."
     },
     "resetPasswordPage": {
       "title": "Reset password | VivaPantry",
@@ -178,7 +178,8 @@
       "updatingMessage": "Updating password...",
       "successMessage": "Your password has been updated. You can return to VivaPantry account access.",
       "failureMessage": "Password could not be updated."
-    }
+    },
+    "openApp": "Open the web app"
   },
   "privacy": {
     "eyebrow": "Privacy Policy",
@@ -201,8 +202,7 @@
       "Get AI-assisted meal plans based on your pantry and household preferences.",
       "Scan up to 50 receipts per household each month to record purchases and prices."
     ],
-    "plannedTitle": "Planned features and access",
-    "plannedText": "Full browser access is in preparation. iOS release timing is unconfirmed.",
+    "plannedTitle": "Planned feature",
     "billingTitle": "Prices and billing",
     "note": "Confirm current prices, any trial, renewal terms, and billing details in your app store before subscribing. The store handles cancellation and refunds under its policies. Availability may vary by region and app version.",
     "voiceNote": "Voice shopping is planned for a future mobile update. Each account will get two free uses in total. After that, the household that owns the list needs Premium. Recordings are limited to 60 seconds."
