@@ -1,9 +1,13 @@
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './build-app-routes.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const stylesheet = readFileSync(path.join(root, 'styles/site.css'), 'utf8');
+const stylesheetVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 12);
+const stylesheetHref = `/styles.css?v=${stylesheetVersion}`;
 const siteUrl = 'https://vivapantry.com';
 const supportEmail = 'support@vivapantry.com';
 const accessHref = `mailto:${supportEmail}?subject=VivaPantry%20app%20access`;
@@ -167,7 +171,7 @@ ${alternateTags}
   <meta name="theme-color" content="#4CAF50">
   <link rel="icon" type="image/png" href="${logoPath}">
   <link rel="apple-touch-icon" href="${logoPath}">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="${stylesheetHref}">
 ${schema}</head>
 <body>
   <a class="skip-link" href="#main">${esc(nav.skipToContent)}</a>
@@ -568,7 +572,7 @@ function writeUtilityPages() {
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="${attr(canonical)}">
   <link rel="icon" type="image/png" href="${logoPath}">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="${stylesheetHref}">
 </head>
 <body>
   <main class="utility-page web-access-page">
@@ -780,7 +784,7 @@ Sitemap: ${siteUrl}/sitemap.xml
 }
 
 function writeAssets() {
-  writePage('styles.css', readFileSync(path.join(root, 'styles/site.css'), 'utf8'));
+  writePage('styles.css', stylesheet);
 
   writePage('script.js', readFileSync(path.join(root, 'src/language-navigation.js'), 'utf8'));
 
