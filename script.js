@@ -34,14 +34,4 @@
       }
     }
   }
-  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      var selector = link.getAttribute('href');
-      if (selector === '#') return;
-      var target = document.querySelector(selector);
-      if (!target) return;
-      event.preventDefault();
-      target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
-    });
-  });
 })();

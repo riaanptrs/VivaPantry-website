@@ -50,121 +50,74 @@
     }
   },
   "home": {
-    "logoAlt": "Logo do VivaPantry",
-    "eyebrow": "Compras e planejamento alimentar com IA",
-    "heroTitle": "Planeje refeições, compre melhor e desperdice menos.",
-    "heroText": "O VivaPantry conecta despensa, receitas, recibos, preços e planos de refeições para sua casa saber o que cozinhar e o que comprar.",
-    "flowAria": "Fluxo Planejar Comprar Guardar Cozinhar Repetir do VivaPantry",
-    "flow": {
-      "plan": {
-        "icon": "P",
-        "label": "Planejar"
-      },
-      "shop": {
-        "icon": "C",
-        "label": "Comprar"
-      },
-      "store": {
-        "icon": "G",
-        "label": "Guardar"
-      },
-      "cook": {
-        "icon": "C",
-        "label": "Cozinhar"
-      },
-      "repeat": {
-        "icon": "R",
-        "label": "Repetir"
-      }
+    "heroTitle": "O que tem para o jantar? Comece com o que já tem em casa.",
+    "heroText": "Reúna sua despensa, suas receitas favoritas e suas ideias de refeições. Saiba o que cozinhar e o que incluir na lista de compras.",
+    "secondaryCta": "Veja como funciona",
+    "previewAlt": "Tela inicial do VivaPantry com a próxima refeição, os ingredientes que faltam e o andamento das compras",
+    "previewCaption": "Captura do app com interface em inglês.",
+    "benefitsTitle": "Da despensa à lista de compras",
+    "pantry": {
+      "title": "Cozinhe com o que já tem em casa",
+      "text": "Acompanhe o que tem na despensa, guarde suas receitas favoritas e registre preferências da casa, como tempo de preparo e necessidades alimentares."
     },
-    "primaryActions": "Ações principais",
-    "primaryCta": "Perguntar sobre acesso ao app",
-    "secondaryCta": "Ver política de privacidade",
-    "trustNote": "Sem aconselhamento médico. Sem promessas de dieta. Apoio prático para planejamento da casa.",
-    "previewAria": "Prévia do app VivaPantry",
-    "previewThisWeek": "Esta semana",
-    "previewSuggestedMeal": "Refeição sugerida",
-    "previewMeal": "Bowls de arroz com verduras",
-    "previewMealText": "Criado com itens da despensa, orçamento e preferências da casa",
-    "previewReceipt": "Leitura de recibo",
-    "previewReceiptValue": "8 preços salvos",
-    "previewPantry": "Checagem da despensa",
-    "previewPantryValue": "4 itens acabando",
-    "previewShopping": "Lista de compras",
-    "previewShoppingValue": "12 itens focados",
-    "loopEyebrow": "Do recibo ao plano alimentar",
-    "loopTitle": "Um ciclo prático para os alimentos que você já compra.",
-    "loopText": "O VivaPantry conecta as etapas do planejamento alimentar da casa, desde o que chegou na sacola do mercado até o que deve entrar na próxima lista.",
-    "loopAria": "Ciclo principal do VivaPantry",
-    "loopBenefit": "Reduza compras duplicadas e desperdício com uma visão mais clara do que você tem e do que precisa.",
-    "loop": {
-      "receipts": {
-        "title": "Recibos",
-        "text": "Escaneie recibos para capturar compras e preços."
-      },
-      "prices": {
-        "title": "Preços",
-        "text": "Mantenha o histórico de preços organizado ao longo do tempo."
-      },
-      "pantry": {
-        "title": "Despensa",
-        "text": "Veja o que está em estoque, acabando ou pode ser comprado em duplicidade."
-      },
-      "mealPlans": {
-        "title": "Planos de refeições",
-        "text": "Gere ideias semanais a partir de receitas e preferências."
-      },
-      "shoppingLists": {
-        "title": "Listas de compras",
-        "text": "Crie listas com base nas faltas da despensa e nas refeições planejadas."
-      }
+    "shopping": {
+      "title": "Planeje suas compras a partir das refeições",
+      "text": "Use as refeições planejadas para ver os ingredientes que faltam e marque os itens conforme for comprando.",
+      "alt": "Tela de compras com itens agrupados por categoria",
+      "caption": "A lista agrupa os itens por categoria e mostra o que ainda falta comprar. Captura do app com interface em inglês."
     },
-    "featuresEyebrow": "Recursos",
-    "featuresTitle": "Tudo que uma rotina semanal de planejamento precisa.",
-    "features": {
-      "pantryTracking": {
-        "title": "Controle da despensa",
-        "text": "Organize itens básicos, quantidades e produtos acabando para planejar com o que já existe em casa."
+    "receipts": {
+      "title": "Aproveite suas notas fiscais",
+      "text": "Leia uma nota fiscal, confira os itens e preços e salve as compras para montar seu histórico de preços. O Premium inclui mais leituras por mês."
+    },
+    "walkthroughTitle": "Como funciona",
+    "steps": [
+      {
+        "title": "Confira o que você tem",
+        "text": "Adicione alguns itens básicos e suas quantidades à despensa."
       },
-      "receiptScanning": {
-        "title": "Escaneamento de recibos",
-        "text": "Transforme recibos em registros úteis de compras, preços e atualizações da despensa."
+      {
+        "title": "Escolha a próxima refeição",
+        "text": "Escolha uma receita salva e inclua no seu plano de refeições."
       },
-      "aiMealPlanning": {
-        "title": "Planejamento com IA",
-        "text": "Crie ideias práticas de refeições com receitas, preferências, contexto da despensa e objetivos da semana."
+      {
+        "title": "Compre o que falta",
+        "text": "Use a lista de compras para ver o que ainda precisa comprar."
+      }
+    ],
+    "supportingTitle": "Outras formas de planejar",
+    "supporting": [
+      {
+        "title": "Planejamento com IA no Premium",
+        "text": "Receba ideias de refeições com base na sua despensa, nas suas receitas e nas preferências da casa."
       },
-      "groceryLists": {
-        "title": "Listas de compras",
-        "text": "Monte listas focadas a partir das refeições planejadas e das faltas da despensa."
-      },
-      "shoppingVoiceCommands": {
+      {
         "title": "Fale sua lista de compras",
         "text": "Em uma futura atualização do app: toque no microfone e diga o que precisa. Revise ou edite os itens e adicione todos de uma vez à lista de compras."
-      },
-      "recipes": {
-        "title": "Organização de receitas",
-        "text": "Salve receitas, ingredientes e instruções para reutilizar seus pratos favoritos no planejamento."
-      },
-      "householdPreferences": {
-        "title": "Preferências da casa",
-        "text": "Planeje considerando tamanho da casa, tempo para cozinhar, preferências alimentares, região e rotina."
       }
-    },
-    "readinessEyebrow": "Acesso pelo app móvel",
-    "readinessTitle": "Feito para planejamento semanal, compras reais e casas reais.",
-    "readinessText": "Use o app móvel para a experiência completa do VivaPantry. O acesso web e a disponibilidade para iOS estão sendo preparados separadamente.",
-    "readinessCta": "Perguntar sobre acesso ao app",
-    "readinessSecondary": "Ler a política de privacidade",
-    "readiness": {
-      "weeklyPlanning": "Projetado para planejamento alimentar com visão da despensa",
-      "receiptScans": "Leituras de recibos podem melhorar despensa e histórico de preços",
-      "shoppingLists": "Listas de compras focam no que ainda falta",
-      "householdPreferences": "Preferências da casa orientam sugestões mais inteligentes"
-    },
-    "trustEyebrow": "Confiança e conformidade",
-    "trustTitle": "Políticas claras antes de começar a planejar.",
-    "trustText": "Veja como o VivaPantry trata privacidade, termos, suporte, assinaturas, sugestões com IA e exclusão de conta."
+    ],
+    "faqTitle": "Perguntas frequentes",
+    "faq": [
+      {
+        "title": "Em quais dispositivos posso usar o app?"
+      },
+      {
+        "title": "O que está incluído no Grátis e no Premium?",
+        "text": "O Grátis inclui despensa, receitas salvas, listas de compras e 1 leitura de nota fiscal por mês por casa. O Premium inclui planejamento com IA e aumenta o limite para 50 leituras."
+      },
+      {
+        "title": "Como faço para começar?",
+        "text": "Assim que tiver acesso, adicione alguns itens básicos à despensa e salve uma receita que você costuma fazer. Planeje essa refeição e confira os ingredientes que faltam."
+      },
+      {
+        "title": "O que devo conferir ao usar a IA ou ler uma nota fiscal?",
+        "text": "Confira se as sugestões respeitam suas alergias e restrições alimentares e se o preparo é seguro. Compare os itens, quantidades e preços com a nota original antes de salvar."
+      },
+      {
+        "title": "Como o VivaPantry usa meus dados?",
+        "text": "O VivaPantry usa seus dados para oferecer recursos como controle da despensa e planejamento de refeições. Informações relevantes podem ser compartilhadas com prestadores de serviços quando você usa recursos como IA."
+      }
+    ]
   },
   "webAccess": {
     "navLabel": "Acesso web do VivaPantry",
@@ -234,31 +187,25 @@
     "sections": "Informações que coletamos||O VivaPantry pode coletar e processar informações que você fornece ou gera ao usar o app, incluindo:||Informações de conta, como endereço de email e detalhes de autenticação.|Preferências da casa, preferências alimentares, configurações regionais, objetivos culinários, tamanho da casa, preferências de orçamento e preferências de planejamento.|Itens da despensa, produtos, quantidades, listas de compras, receitas, ingredientes, instruções, planos de refeição e registros de preparo.|Recibos, imagens de recibos, imagens de receitas, itens extraídos, histórico de preços e registros de compras relacionados.|Dados de localização e lojas, como cidade do perfil, localização aproximada opcional do dispositivo, links do Google Maps colados por você, lojas selecionadas, endereços, Google Place IDs e logs de busca Maps/Places.|Dados de cobrança e benefícios, como status do plano, IDs de produto, metadados de verificação de compra e estado da assinatura.|Logs de uso, diagnósticos, análises do app, logs de erro, metadados de solicitações de IA, metadados de solicitações Google Maps/Places e logs de suporte usados para operar e melhorar o serviço.|Quando a entrada de compras por voz estiver disponível: gravações de áudio, transcrições, rascunhos temporários de itens, registros de uso por voz e os itens de compra que você escolher salvar.|||Como usamos as informações||Usamos dados do app para oferecer recursos principais: controle da despensa, escaneamento de recibos, listas de compras, organização de receitas, planejamento com IA, busca de lojas, suporte, segurança, depuração, verificação de assinaturas e melhoria do serviço.|||Prestadores de serviço||O VivaPantry usa Supabase para serviços de backend, como autenticação, banco de dados, armazenamento e funções serverless. Podemos usar provedores de IA como OpenAI para processar solicitações de planejamento, recibos, receitas, compras ou extração. Podemos usar serviços do Google para busca de lojas Maps/Places, armazenamento opcional no Google Drive e verificação do Google Play Billing. Também podemos usar ferramentas de análise e registro de erros para entender a confiabilidade e diagnosticar problemas.|||Processamento por IA||Ao usar recursos com IA, contexto relevante da despensa, receitas, preferências, recibos, compras ou planejamento pode ser enviado a provedores de IA para gerar resultados. Buscamos enviar apenas as informações necessárias para o recurso solicitado. Saídas de IA podem estar incompletas ou incorretas, então revise alergias, nutrição, preços, disponibilidade de produtos e segurança no preparo antes de confiar nelas.|||Entrada de compras por voz (em breve)||Ao escolher a entrada por voz e permitir o uso do microfone, a gravação começa somente depois que você toca no microfone. O app envia o áudio aos servidores do VivaPantry e à OpenAI para transcrever sua fala e identificar os itens de compra. A gravação de voz não fica ativa continuamente.||O rascunho dos itens é mantido temporariamente para você revisar ou recuperar a lista e depois é removido conforme nossas configurações de retenção. Os itens salvos e os metadados de uso, incluindo registros para controlar os usos gratuitos e o acesso Premium, são mantidos com os registros da conta ou da casa correspondente. Os provedores de IA processam os dados conforme suas próprias políticas de retenção aplicáveis; rascunhos temporários não significam ausência de retenção pelos provedores.|||Dados de APIs do Google||Quando você usa recursos Google Maps/Places, dados relevantes da solicitação podem ser enviados ao Google, incluindo texto de busca, links do Maps colados, identificadores de lugares, detalhes de lojas selecionadas e coordenadas aproximadas para busca próxima. Quando você conecta Google Drive, o VivaPantry usa dados do Drive somente para o fluxo de armazenamento que você ativa. Quando você compra pelo Google Play, dados de compra e benefício são usados para verificar acesso a recursos pagos. Não vendemos dados de APIs do Google nem os usamos para publicidade, corretagem de dados, decisões de crédito ou perfilamento sem relação com o recurso.|||Retenção e exclusão de dados||Mantemos informações conforme necessário para fornecer o app, cumprir obrigações legais, resolver problemas, prevenir abuso e manter a segurança. Você pode solicitar exclusão de conta e dados entrando em contato. A exclusão pode incluir dados da conta, itens da despensa, receitas, listas de compras, recibos, preferências, dados da casa, registros de armazenamento conectado e dados relacionados do app. Alguns registros limitados podem ser mantidos quando necessário por motivos de segurança, legais, prevenção de fraude, cobrança ou operação.|||Contato||Para dúvidas sobre privacidade ou solicitações de exclusão, envie email para <a href=\"mailto:support@vivapantry.com\">support@vivapantry.com</a>."
   },
   "pricing": {
-    "eyebrow": "Preços",
-    "title": "Comece com planejamento prático. Faça upgrade quando sua casa precisar de mais.",
-    "lead": "O VivaPantry oferece ferramentas iniciais de planejamento e recursos premium por assinatura para casas que querem mais planejamento assistido por IA, escaneamentos e coordenação semanal.",
-    "cardsLabel": "Opções de preços do VivaPantry",
-    "freeEyebrow": "Grátis",
-    "freeTitle": "Início gratuito",
-    "freePrice": "Acesso inicial",
+    "title": "Planos Grátis e Premium",
+    "lead": "Comece com as ferramentas para o dia a dia. O Premium inclui planejamento de refeições com IA e permite ler mais notas fiscais.",
+    "freeTitle": "Grátis",
     "freeItems": [
-      "Organize fluxos básicos de despensa, receitas e listas de compras.",
-      "Experimente o ciclo de planejamento semanal antes de decidir se os recursos premium são úteis para sua casa.",
-      "Use suporte e recursos de exclusão de conta pelo site público.",
-      "Em breve: dois usos por voz concluídos com sucesso por conta de usuário, oferecidos uma única vez e separados das leituras de recibos e da despensa."
+      "Acompanhe os itens e as quantidades na despensa.",
+      "Salve receitas e organize a lista de compras.",
+      "Leia 1 nota fiscal por mês por casa."
     ],
-    "premiumEyebrow": "Premium",
-    "premiumTitle": "Assinatura premium",
-    "premiumPrice": "Recursos premium disponíveis por assinatura",
+    "premiumTitle": "Premium",
+    "premiumPrice": "Assinatura para sua casa",
     "premiumItems": [
-      "Planejamento de refeições assistido por IA usando despensa, receitas, preferências e objetivos da semana.",
-      "Fluxos de leitura de recibos e despensa quando disponíveis no app.",
-      "Contexto de clima nas sugestões semanais quando houver suporte.",
-      "Apoio para planejamento da casa e da família com preferências e rotinas compartilhadas.",
-      "Em breve: entrada de compras por voz nas listas da sua casa com Premium, com uma prévia editável antes de adicionar os itens."
+      "Planeje refeições com IA com base na sua despensa e nas preferências da casa.",
+      "Leia até 50 notas fiscais por mês por casa para registrar compras e preços."
     ],
-    "note": "Recursos premium estão disponíveis por assinatura. Preços finais, testes, termos de cobrança, disponibilidade de recursos e disponibilidade regional podem variar por região e loja de aplicativos.",
-    "voiceNote": "A entrada de compras por voz está prevista para uma futura atualização do app móvel. Os dois usos gratuitos são oferecidos uma única vez por conta de usuário: não se renovam mensalmente nem ao trocar de lista ou de casa. Depois disso, o acesso depende do Premium da casa à qual pertence a lista selecionada. Cada gravação tem limite de 60 segundos; os demais limites de uso são informados no app."
+    "plannedTitle": "Recursos e acesso em preparação",
+    "plannedText": "O acesso completo pelo navegador está em preparação. A previsão de lançamento no iOS ainda não foi confirmada.",
+    "billingTitle": "Preços e cobrança",
+    "note": "Antes de assinar, confira na sua loja de aplicativos os preços atuais, eventuais períodos de teste, as condições de renovação e os detalhes de cobrança. A loja gerencia cancelamentos e reembolsos conforme suas políticas. A disponibilidade pode variar conforme a região e a versão do app.",
+    "voiceNote": "As compras por voz estão previstas para uma futura atualização do app. Cada conta terá dois usos gratuitos no total. Depois, a casa à qual a lista pertence precisará do Premium. Cada gravação terá limite de 60 segundos."
   },
   "terms": {
     "eyebrow": "Termos de Uso",
@@ -294,5 +241,9 @@
     "support": "Suporte",
     "deleteAccount": "Excluir conta",
     "copyright": "© {year} VivaPantry. Todos os direitos reservados."
+  },
+  "access": {
+    "label": "Solicitar acesso ao app",
+    "note": "App para Android. A disponibilidade pública no Google Play e no iOS ainda não foi confirmada. O botão abre um rascunho de e-mail para consultar o suporte sobre o acesso."
   }
 }

@@ -50,121 +50,74 @@
     }
   },
   "home": {
-    "logoAlt": "VivaPantry logo",
-    "eyebrow": "AI-powered grocery and meal planning",
-    "heroTitle": "Plan meals, shop smarter, waste less.",
-    "heroText": "VivaPantry connects your pantry, recipes, receipts, prices, and meal plans so your household knows what to cook and what to buy.",
-    "flowAria": "VivaPantry Plan Shop Store Cook Repeat flow",
-    "flow": {
-      "plan": {
-        "icon": "P",
-        "label": "Plan"
-      },
-      "shop": {
-        "icon": "S",
-        "label": "Shop"
-      },
-      "store": {
-        "icon": "T",
-        "label": "Store"
-      },
-      "cook": {
-        "icon": "C",
-        "label": "Cook"
-      },
-      "repeat": {
-        "icon": "R",
-        "label": "Repeat"
-      }
+    "heroTitle": "What’s for dinner? Start with what you have.",
+    "heroText": "Bring your pantry, favourite recipes, and meal ideas together. Know what to cook and what to put on your shopping list.",
+    "secondaryCta": "See how it works",
+    "previewAlt": "VivaPantry home screen showing the next meal, missing ingredients, and shopping progress",
+    "previewCaption": "App screenshot with English interface labels.",
+    "benefitsTitle": "From your pantry to your shopping list",
+    "pantry": {
+      "title": "Cook with what’s already at home",
+      "text": "Track what’s in your pantry, keep favourite recipes handy, and set household preferences such as cooking time and dietary needs."
     },
-    "primaryActions": "Primary actions",
-    "primaryCta": "Ask about mobile app access",
-    "secondaryCta": "View privacy policy",
-    "trustNote": "No medical advice. No diet promises. Practical household planning support.",
-    "previewAria": "VivaPantry app preview",
-    "previewThisWeek": "This week",
-    "previewSuggestedMeal": "Suggested meal",
-    "previewMeal": "Rice bowls with greens",
-    "previewMealText": "Built from pantry staples, budget, and household preferences",
-    "previewReceipt": "Receipt scan",
-    "previewReceiptValue": "8 prices saved",
-    "previewPantry": "Pantry check",
-    "previewPantryValue": "4 items running low",
-    "previewShopping": "Shopping list",
-    "previewShoppingValue": "12 focused items",
-    "loopEyebrow": "From receipt to meal plan",
-    "loopTitle": "A practical loop for the food you already buy.",
-    "loopText": "VivaPantry connects the everyday steps of household food planning, from what came home in the grocery bag to what should go on next week's list.",
-    "loopAria": "VivaPantry core loop",
-    "loopBenefit": "Reduce duplicate purchases and food waste with a clearer view of what you have and what you need.",
-    "loop": {
-      "receipts": {
-        "title": "Receipts",
-        "text": "Scan receipts to capture purchases and prices."
-      },
-      "prices": {
-        "title": "Prices",
-        "text": "Keep grocery price history organized over time."
-      },
-      "pantry": {
-        "title": "Pantry",
-        "text": "See what is stocked, low, or likely to be duplicated."
-      },
-      "mealPlans": {
-        "title": "Meal Plans",
-        "text": "Generate weekly meal ideas from recipes and preferences."
-      },
-      "shoppingLists": {
-        "title": "Shopping Lists",
-        "text": "Create shopping lists from pantry gaps and planned meals."
-      }
+    "shopping": {
+      "title": "Give your shopping list a plan",
+      "text": "Use your planned meals to see which ingredients are missing, then check them off as you shop.",
+      "alt": "Shopping screen showing items grouped by grocery category",
+      "caption": "The shopping list groups items by category and shows what’s left to buy. App screenshot with English interface labels."
     },
-    "featuresEyebrow": "Features",
-    "featuresTitle": "Everything a weekly planning routine needs.",
-    "features": {
-      "pantryTracking": {
-        "title": "Pantry tracking",
-        "text": "Keep pantry staples, quantities, and low-stock items organized so planning starts with what is already at home."
+    "receipts": {
+      "title": "Put your receipts to work",
+      "text": "Scan a receipt, review the items and prices, then save the purchases to build your grocery price history. Premium includes more scans per month."
+    },
+    "walkthroughTitle": "How it works",
+    "steps": [
+      {
+        "title": "Check what you have",
+        "text": "Add a few staples and quantities to your pantry."
       },
-      "receiptScanning": {
-        "title": "Receipt scanning",
-        "text": "Turn receipts into useful grocery records for purchases, prices, and pantry updates."
+      {
+        "title": "Find your next meal",
+        "text": "Pick a saved recipe and add it to your meal plan."
       },
-      "aiMealPlanning": {
-        "title": "AI meal planning",
-        "text": "Create practical meal ideas from your recipes, preferences, pantry context, and weekly goals."
+      {
+        "title": "Shop for what’s missing",
+        "text": "Use your grocery list to see what you still need to buy."
+      }
+    ],
+    "supportingTitle": "More ways to plan",
+    "supporting": [
+      {
+        "title": "AI meal planning with Premium",
+        "text": "Get meal ideas based on your pantry, recipes, and household preferences."
       },
-      "groceryLists": {
-        "title": "Grocery lists",
-        "text": "Build focused shopping lists from planned meals and pantry gaps instead of starting from scratch."
-      },
-      "shoppingVoiceCommands": {
+      {
         "title": "Speak your shopping list",
         "text": "Coming in a future mobile update: tap the microphone and say what you need. Review or edit the items, then add them together to your shopping list."
-      },
-      "recipes": {
-        "title": "Recipe organization",
-        "text": "Save recipes, ingredients, and instructions so favorite meals can become reusable planning building blocks."
-      },
-      "householdPreferences": {
-        "title": "Household preferences",
-        "text": "Plan around household size, cooking time, dietary notes, regional settings, and practical weeknight needs."
       }
-    },
-    "readinessEyebrow": "Mobile app access",
-    "readinessTitle": "Built for weekly planning, real groceries, and real households.",
-    "readinessText": "Use the mobile app for the full VivaPantry experience. Web access and iOS availability are being prepared separately.",
-    "readinessCta": "Ask about app access",
-    "readinessSecondary": "Read the privacy policy",
-    "readiness": {
-      "weeklyPlanning": "Designed for pantry-aware meal planning",
-      "receiptScans": "Receipt scans can improve pantry and price history",
-      "shoppingLists": "Shopping lists stay focused on what you still need",
-      "householdPreferences": "Household preferences guide smarter suggestions"
-    },
-    "trustEyebrow": "Trust and compliance",
-    "trustTitle": "Clear policies before you start planning.",
-    "trustText": "Review how VivaPantry handles privacy, terms, support, subscriptions, AI suggestions, and account deletion."
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "title": "Which devices can I use?"
+      },
+      {
+        "title": "What’s included in Free and Premium?",
+        "text": "Free includes pantry tracking, saved recipes, grocery lists, and 1 receipt scan per household each month. Premium adds AI-assisted meal planning and raises the receipt limit to 50."
+      },
+      {
+        "title": "How do I get started?",
+        "text": "Once you have app access, add a few pantry staples and save a recipe you cook often. Plan that meal and check which ingredients you still need."
+      },
+      {
+        "title": "What should I check when using AI or scanning a receipt?",
+        "text": "Check meal suggestions for allergens, dietary restrictions, and safe preparation. Review receipt items, quantities, and prices against the original before saving."
+      },
+      {
+        "title": "How does VivaPantry use my data?",
+        "text": "VivaPantry uses your data to provide features such as pantry tracking and meal planning. Relevant information may be shared with service providers when you use features such as AI."
+      }
+    ]
   },
   "webAccess": {
     "navLabel": "VivaPantry web access",
@@ -234,31 +187,25 @@
     "sections": "Information we collect||VivaPantry may collect and process information you provide or generate while using the app, including:||Account information, such as email address and authentication details.|Household preferences, dietary notes, regional settings, cooking goals, household size, budget preferences, and meal planning preferences.|Pantry items, products, quantities, grocery lists, recipes, recipe ingredients, recipe instructions, meal plans, and cooking records.|Receipts, receipt images, recipe images, extracted receipt items, price history, and related shopping records.|Location and store data, such as profile city, optional approximate device location, pasted Google Maps links, selected stores, store addresses, Google Place IDs, and Maps/Places lookup logs.|Billing and entitlement data, such as plan status, product IDs, purchase verification metadata, and subscription entitlement state.|Usage logs, diagnostics, app analytics, error logs, AI request metadata, Google Maps/Places request metadata, and support logs used to operate and improve the service.|When voice shopping entry becomes available: audio recordings, transcripts, temporary item drafts, voice-use records, and the shopping items you choose to save.|||How we use information||We use app data to provide core features: pantry tracking, receipt scanning, grocery lists, recipe organization, AI meal planning, store lookup, support, security, debugging, subscription verification, and service improvement.|||Service providers||VivaPantry uses Supabase for backend services such as authentication, database, storage, and serverless functions. We may use AI providers such as OpenAI to process meal planning, receipt, recipe, grocery, or extraction requests. We may use Google services for Maps/Places store lookup, optional Google Drive storage, and Google Play Billing verification. We may also use app analytics and error logging tools to understand reliability and diagnose problems.|||AI processing||When you use AI-powered features, relevant pantry, recipe, preference, receipt, grocery, or planning context may be sent to AI providers to generate results. We aim to send only the information needed for the requested feature. AI outputs may be incomplete or incorrect, so users should review allergy, nutrition, pricing, product availability, and cooking-safety output before relying on it.|||Voice shopping entry (coming soon)||When you choose voice shopping entry and grant microphone permission, recording starts only after you tap the microphone. The app sends the recording to the VivaPantry servers and OpenAI to transcribe your speech and identify shopping items. Voice recording is not continuously active.||The item draft is retained temporarily so you can review or recover your list, then removed under our retention settings. Saved items and usage metadata, including records used to manage the free allowance and Premium access, are retained with the relevant account or household records. AI providers process data under their own applicable retention policies; temporary drafts do not imply zero provider retention.|||Google API data||When you use Google Maps/Places features, relevant request data may be sent to Google, including search text, pasted Maps links, place identifiers, selected store details, and approximate coordinates for nearby search. When you connect Google Drive, VivaPantry uses Drive data only for the storage workflow you enable. When you purchase through Google Play, purchase and entitlement data is used to verify access to paid features. We do not sell Google API data or use it for advertising, data brokerage, credit decisions, or unrelated profiling.|||Data retention and deletion||We keep information as needed to provide the app, comply with legal obligations, resolve issues, prevent abuse, and maintain security. You can request account and data deletion by contacting us. Deletion may include account data, pantry items, recipes, grocery lists, receipts, preferences, household data, connected storage records, and related app data. Some limited records may be retained where required for security, legal, fraud prevention, billing, or operational reasons.|||Contact||For privacy questions or deletion requests, email <a href=\"mailto:support@vivapantry.com\">support@vivapantry.com</a>."
   },
   "pricing": {
-    "eyebrow": "Pricing",
-    "title": "Start with practical planning. Upgrade when your household needs more.",
-    "lead": "VivaPantry supports starter planning tools and premium subscription features for households that want deeper AI-assisted planning, scanning, and weekly coordination.",
-    "cardsLabel": "VivaPantry pricing options",
-    "freeEyebrow": "Free",
-    "freeTitle": "Free starter",
-    "freePrice": "Starter access",
+    "title": "Free and Premium plans",
+    "lead": "Start with the tools for everyday planning. Premium adds AI-assisted meal planning and a higher receipt scan limit.",
+    "freeTitle": "Free",
     "freeItems": [
-      "Organize basic pantry, recipe, and shopping list workflows.",
-      "Try the weekly planning loop before deciding whether premium features are useful for your household.",
-      "Use support and account deletion resources from the public website.",
-      "Coming soon: two successful voice uses per user account, offered once and separate from receipt or pantry scans."
+      "Track pantry items and quantities.",
+      "Save recipes and organize your grocery list.",
+      "Scan 1 receipt per household each month."
     ],
-    "premiumEyebrow": "Premium",
-    "premiumTitle": "Premium subscription",
-    "premiumPrice": "Premium features are available through subscription",
+    "premiumTitle": "Premium",
+    "premiumPrice": "Subscription for your household",
     "premiumItems": [
-      "AI-assisted meal planning from pantry, recipes, preferences, and weekly goals.",
-      "Receipt and pantry scanning workflows where available in the app.",
-      "Weather context in weekly suggestions where supported.",
-      "Household and family planning support for shared preferences and routines.",
-      "Coming soon: voice shopping entry for lists belonging to your Premium household, with an editable preview before adding items."
+      "Get AI-assisted meal plans based on your pantry and household preferences.",
+      "Scan up to 50 receipts per household each month to record purchases and prices."
     ],
-    "note": "Premium features are available through subscription. Final prices, trials, billing terms, feature availability, and regional availability may vary by region and app store.",
-    "voiceNote": "Voice shopping entry is planned for a future mobile update. The two free uses are a lifetime allowance per user account and do not renew monthly or reset when you change lists or households. After this allowance, access follows the Premium status of the household that owns the selected list. Each recording is limited to 60 seconds; further usage limits are shown in the app."
+    "plannedTitle": "Planned features and access",
+    "plannedText": "Full browser access is in preparation. iOS release timing is unconfirmed.",
+    "billingTitle": "Prices and billing",
+    "note": "Confirm current prices, any trial, renewal terms, and billing details in your app store before subscribing. The store handles cancellation and refunds under its policies. Availability may vary by region and app version.",
+    "voiceNote": "Voice shopping is planned for a future mobile update. Each account will get two free uses in total. After that, the household that owns the list needs Premium. Recordings are limited to 60 seconds."
   },
   "terms": {
     "eyebrow": "Terms of Use",
@@ -294,5 +241,9 @@
     "support": "Support",
     "deleteAccount": "Delete Account",
     "copyright": "© {year} VivaPantry. All rights reserved."
+  },
+  "access": {
+    "label": "Request app access",
+    "note": "Android app. Public Google Play and iOS availability are unconfirmed. The button opens a draft email to support about access for your device."
   }
 }

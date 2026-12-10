@@ -6,6 +6,7 @@ import './build-app-routes.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const siteUrl = 'https://vivapantry.com';
 const supportEmail = 'support@vivapantry.com';
+const accessHref = `mailto:${supportEmail}?subject=VivaPantry%20app%20access`;
 const logoPath = '/assets/Mainicon.png';
 const ogImage = `${siteUrl}${logoPath}`;
 const appVersion = '1.0.2';
@@ -176,16 +177,9 @@ ${schema}</head>
       <span>VivaPantry</span>
     </a>
     <nav class="nav" aria-label="${attr(nav.primary ?? 'Primary navigation')}">
-      <a href="${hrefFor(locale, 'home')}">${esc(nav.home)}</a>
       <a href="${hrefFor(locale, 'home')}#features">${esc(nav.features)}</a>
       <a href="${hrefFor(locale, 'home')}#how-it-works">${esc(nav.howItWorks)}</a>
       <a href="${hrefFor(locale, 'pricing')}">${esc(nav.pricing)}</a>
-      <a href="${hrefFor(locale, 'support')}">${esc(nav.support)}</a>
-    </nav>
-    <nav class="app-cta-nav" aria-label="${attr(data.webAccess.navLabel)}">
-      <a class="app-cta primary" href="${webAccessRoutes.app}">${esc(data.webAccess.openWeb)}</a>
-      <a class="app-cta" href="${webAccessRoutes.signIn}">${esc(data.webAccess.signIn)}</a>
-      <a class="app-cta" href="${webAccessRoutes.createAccount}">${esc(data.webAccess.createAccount)}</a>
     </nav>
     <details class="language-menu">
       <summary>${esc(data.language[locale])}</summary>
@@ -195,8 +189,9 @@ ${schema}</head>
         .join('\n      ')}
     </nav>
     </details>
+    <a class="app-cta header-action primary" href="${accessHref}" aria-description="${attr(data.access.note)}">${esc(data.access.label)}</a>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
 ${body}
   </main>
   <footer class="site-footer">
@@ -207,6 +202,7 @@ ${body}
       <a href="${hrefFor(locale, 'terms')}">${esc(data.footer.terms)}</a>
       <a href="${hrefFor(locale, 'support')}">${esc(data.footer.support)}</a>
       <a href="${hrefFor(locale, 'delete-account')}">${esc(data.footer.deleteAccount)}</a>
+      <a href="${webAccessRoutes.signIn}">${esc(data.webAccess.signIn)}</a>
     </nav>
     <p><a href="mailto:${supportEmail}">${supportEmail}</a></p>
     <p>${formatCopyright(data.footer.copyright)}</p>
@@ -250,102 +246,89 @@ function jsonLdTags(locale, key) {
     .join('\n');
 }
 
+function accessButton(access) {
+  return `<a class="button primary" href="${accessHref}" aria-describedby="access-note">${esc(access.label)}</a>`;
+}
+
+function screenshot({ name, width, height, smallWidth, sizes, alt, caption, hero = false }) {
+  const base = `/assets/images/${name}`;
+  return `<figure class="product-screenshot">
+    <picture>
+      <source type="image/webp" srcset="${base}-${smallWidth}.webp ${smallWidth}w, ${base}.webp ${width}w" sizes="${sizes}">
+      <img src="${base}.png" width="${width}" height="${height}" alt="${attr(alt)}" decoding="async" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}>
+    </picture>
+    <figcaption>${esc(caption)}</figcaption>
+  </figure>`;
+}
+
 function homeBody(locale) {
-  const t = locales[locale].data.home;
-  const featureIcons = {
-    pantryTracking: '/assets/icons/pantry.svg',
-    receiptScanning: '/assets/icons/receipt-scan.svg',
-    aiMealPlanning: '/assets/icons/ai-spark.svg',
-    groceryLists: '/assets/icons/shopping-list.svg',
-    shoppingVoiceCommands: '/assets/icons/shopping-list.svg',
-    recipes: '/assets/icons/recipes.svg',
-    householdPreferences: '/assets/icons/household.svg',
-  };
+  const { home: t, access, footer } = locales[locale].data;
+  const benefits = [
+    ['pantry', t.pantry],
+    ['shopping-list', t.shopping],
+    ['receipt-scan', t.receipts],
+  ];
+  const faqLinks = [
+    null,
+    [hrefFor(locale, 'pricing'), footer.pricing],
+    null,
+    [hrefFor(locale, 'support'), footer.support],
+    [hrefFor(locale, 'privacy'), footer.privacy],
+  ];
 
   return `    <section class="hero product-hero">
       <div class="hero-copy">
-        <p class="eyebrow">${esc(t.eyebrow)}</p>
         <h1>${esc(t.heroTitle)}</h1>
         <p class="lead">${esc(t.heroText)}</p>
-        <div class="hero-actions" aria-label="${attr(t.primaryActions)}">
-          <a class="button primary" href="mailto:${supportEmail}?subject=VivaPantry%20Android%20access">${esc(t.primaryCta)}</a>
-          <a class="button secondary" href="${hrefFor(locale, 'privacy')}">${esc(t.secondaryCta)}</a>
+        <div class="hero-actions">
+          ${accessButton(access)}
+          <a class="button secondary" href="#how-it-works">${esc(t.secondaryCta)}</a>
         </div>
-        <p class="trust-note">${esc(t.trustNote)}</p>
+        <p class="access-note" id="access-note">${esc(access.note)}</p>
       </div>
-      <div class="hero-showcase" aria-label="${attr(t.previewAria)}">
-        <img class="hero-phone primary-phone" src="/assets/images/app-home-en.png" width="458" height="994" alt="${attr(t.previewAria)}" fetchpriority="high" decoding="async">
-        <img class="hero-phone secondary-phone" src="/assets/images/app-shop-console-en.png" width="900" height="2000" alt="${attr(t.features.groceryLists.title)}" fetchpriority="high" decoding="async">
+      <div class="hero-showcase">
+        ${screenshot({ name: 'app-home-en', width: 458, height: 994, smallWidth: 320, sizes: '(max-width: 600px) 235px, 248px', alt: t.previewAlt, caption: t.previewCaption, hero: true })}
       </div>
     </section>
-    <section class="flow-strip" aria-label="${attr(t.flowAria)}">
-      ${Object.values(t.flow).map((item) => `<span><strong>${esc(item.icon)}</strong>${esc(item.label)}</span>`).join('\n      ')}
-    </section>
-    <section class="proof-strip" aria-label="${attr(t.featuresEyebrow)}">
-      <article>
-        <strong>${esc(t.flow.plan.label)}</strong>
-        <span>${esc(t.features.aiMealPlanning.title)}</span>
-      </article>
-      <article>
-        <strong>${esc(t.flow.shop.label)}</strong>
-        <span>${esc(t.features.groceryLists.title)}</span>
-      </article>
-      <article>
-        <strong>${esc(t.flow.store.label)}</strong>
-        <span>${esc(t.features.pantryTracking.title)}</span>
-      </article>
-      <article>
-        <strong>${esc(t.flow.repeat.label)}</strong>
-        <span>${esc(t.features.receiptScanning.title)}</span>
-      </article>
-    </section>
-    <section id="how-it-works" class="split-section">
-      <div>
-        <p class="eyebrow">${esc(t.loopEyebrow)}</p>
-        <h2>${esc(t.loopTitle)}</h2>
-        <p>${esc(t.loopText)}</p>
-        <p>${esc(t.loopBenefit)}</p>
+    <section id="features" class="content-section benefit-section">
+      <h2>${esc(t.benefitsTitle)}</h2>
+      <div class="benefit-layout">
+        <div class="benefit-list">
+          ${benefits.map(([icon, item]) => `<article class="benefit">
+            <img src="/assets/icons/${icon}.svg" width="36" height="36" alt="" loading="lazy">
+            <div>
+              <h3>${esc(item.title)}</h3>
+              <p>${esc(item.text)}</p>
+            </div>
+          </article>`).join('\n          ')}
+        </div>
+        ${screenshot({ name: 'app-shopping-en', width: 480, height: 1489, smallWidth: 260, sizes: '222px', alt: t.shopping.alt, caption: t.shopping.caption })}
       </div>
-      <img src="/assets/images/viva-loop.png" width="1600" height="900" loading="lazy" alt="${attr(t.loopAria)}">
     </section>
-    <section class="screenshot-section">
-      <div class="screenshot-copy">
-        <p class="eyebrow">${esc(t.features.groceryLists.title)}</p>
-        <h2>${esc(t.features.groceryLists.text)}</h2>
-        <p>${esc(t.loopBenefit)}</p>
-      </div>
-      <img class="wide-screenshot" src="/assets/images/app-shop-console-en.png" width="900" height="2000" loading="lazy" alt="${attr(t.features.groceryLists.title)}">
+    <section id="how-it-works" class="content-section walkthrough">
+      <h2>${esc(t.walkthroughTitle)}</h2>
+      <ol class="step-list">
+        ${t.steps.map((item) => `<li>
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.text)}</p>
+        </li>`).join('\n        ')}
+      </ol>
     </section>
-    <section id="features" class="content-section">
-      <p class="eyebrow">${esc(t.featuresEyebrow)}</p>
-      <h2>${esc(t.featuresTitle)}</h2>
-      <div class="feature-grid">
-        ${Object.entries(t.features).map(([id, item]) => `<article class="feature-card">
-          <img src="${featureIcons[id] ?? '/assets/icons/ai-spark.svg'}" width="32" height="32" alt="">
+    <section class="content-section supporting-section">
+      <h2>${esc(t.supportingTitle)}</h2>
+      <div class="supporting-grid">
+        ${t.supporting.map((item) => `<article>
           <h3>${esc(item.title)}</h3>
           <p>${esc(item.text)}</p>
         </article>`).join('\n        ')}
       </div>
     </section>
-    <section class="split-section app-preview">
-      <div>
-        <p class="eyebrow">${esc(t.readinessEyebrow)}</p>
-        <h2>${esc(t.readinessTitle)}</h2>
-        <p>${esc(t.readinessText)}</p>
-        <ul class="readiness-list">
-          ${Object.values(t.readiness).map((item) => `<li>${esc(item)}</li>`).join('\n          ')}
-        </ul>
-        <div class="hero-actions">
-          <a class="button primary" href="mailto:${supportEmail}?subject=VivaPantry%20Android%20release">${esc(t.readinessCta)}</a>
-          <a class="button secondary" href="${hrefFor(locale, 'privacy')}">${esc(t.readinessSecondary)}</a>
-        </div>
-      </div>
-      <img src="/assets/images/app-home-en.png" width="458" height="994" loading="lazy" alt="${attr(t.previewAria)}">
-    </section>
-    <section class="content-section trust-section">
-      <p class="eyebrow">${esc(t.trustEyebrow)}</p>
-      <h2>${esc(t.trustTitle)}</h2>
-      <p>${esc(t.trustText)}</p>
+    <section class="content-section faq-section">
+      <h2>${esc(t.faqTitle)}</h2>
+      ${t.faq.map((item, index) => `<details>
+        <summary>${esc(item.title)}</summary>
+        <p>${esc(item.text ?? access.note)}${faqLinks[index] ? ` <a href="${faqLinks[index][0]}">${esc(faqLinks[index][1])}</a>` : ''}</p>
+      </details>`).join('\n      ')}
     </section>`;
 }
 
@@ -377,34 +360,36 @@ function legalBody(locale, key) {
 }
 
 function pricingBody(locale) {
-  const t = locales[locale].data.pricing;
-  return `    <section class="page-hero">
-      <p class="eyebrow">${esc(t.eyebrow)}</p>
+  const { pricing: t, access, footer } = locales[locale].data;
+  return `    <section class="page-hero pricing-hero">
       <h1>${esc(t.title)}</h1>
       <p class="lead">${esc(t.lead)}</p>
-      <div class="hero-actions">
-        <a class="button primary" href="${webAccessRoutes.createAccount}">${esc(locales[locale].data.webAccess.createAccount)}</a>
-        <a class="button secondary" href="${webAccessRoutes.signIn}">${esc(locales[locale].data.webAccess.signIn)}</a>
-      </div>
+      <div class="hero-actions">${accessButton(access)}</div>
+      <p class="access-note" id="access-note">${esc(access.note)}</p>
     </section>
-    <section class="pricing-grid" aria-label="${attr(t.cardsLabel)}">
+    <div class="pricing-grid">
       <article class="pricing-card">
-        <p class="eyebrow">${esc(t.freeEyebrow)}</p>
         <h2>${esc(t.freeTitle)}</h2>
-        <p class="price-line">${esc(t.freePrice)}</p>
         <ul>${t.freeItems.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
       </article>
       <article class="pricing-card featured">
-        <p class="eyebrow">${esc(t.premiumEyebrow)}</p>
         <h2>${esc(t.premiumTitle)}</h2>
         <p class="price-line">${esc(t.premiumPrice)}</p>
         <ul>${t.premiumItems.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
       </article>
-    </section>
-    <section class="content-section pricing-note">
-      <p>${esc(t.note)}</p>
-      <p>${esc(t.voiceNote)}</p>
-    </section>`;
+    </div>
+    <div class="content-section pricing-note">
+      <section>
+        <h2>${esc(t.plannedTitle)}</h2>
+        <p>${esc(t.plannedText)}</p>
+        <p>${esc(t.voiceNote)}</p>
+      </section>
+      <section>
+        <h2>${esc(t.billingTitle)}</h2>
+        <p>${esc(t.note)}</p>
+        <p><a href="${hrefFor(locale, 'terms')}">${esc(footer.terms)}</a></p>
+      </section>
+    </div>`;
 }
 
 function renderLegalItem(item) {
