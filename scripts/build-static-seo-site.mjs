@@ -909,6 +909,65 @@ function writeAssets() {
 }
 
 writeCanonicalPages();
+function writeTesterPages() {
+  const links = [
+    'https://groups.google.com/g/vivapantry-testers',
+    `https://play.google.com/apps/testing/${androidPackage}`,
+    `https://play.google.com/store/apps/details?id=${androidPackage}`,
+  ];
+  for (const lang of ['en', 'pt-BR']) {
+    const pt = lang === 'pt-BR';
+    const copy = locales[lang].data.testers;
+    const route = pt ? 'pt-BR/testers/' : 'testers/';
+    writePage(route + 'index.html', `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>${esc(copy.title)} · Android</title>
+  <meta property="og:title" content="VivaPantry · Android">
+  <meta property="og:description" content="Join the test · Participe do teste">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:url" content="${siteUrl}/${route}">
+  <link rel="icon" href="${logoPath}">
+${pt ? '' : `<script>
+    if (new URLSearchParams(location.search).get('lang') !== 'en' && /^pt(-|$)/i.test(navigator.language)) {
+      location.replace('/pt-BR/testers/');
+    }
+  </script>`}
+  <link rel="stylesheet" href="/styles/testers.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/${lang}/"><img src="${logoPath}" width="40" height="40" alt="">VivaPantry</a>
+    ${pt ? '<a lang="en" href="/testers/?lang=en">English</a>' : '<a lang="pt-BR" href="/pt-BR/testers/">Português</a>'}
+  </header>
+  <main>
+    <section>
+      <strong>Android · ${pt ? 'Teste fechado' : 'Closed test'}</strong>
+      <h1>${esc(copy.title)}</h1>
+      <p>${esc(copy.intro)}</p>
+      <p class="hint">${esc(copy.returnHint)}</p>
+    </section>
+    <div>
+      <ol>
+        ${copy.steps.map(([label, hint], i) => `<li>
+          <a href="${links[i]}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${i+1}</span>${esc(label)}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16L16 4M5 4H16V15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <p>${esc(hint)}</p>
+        </li>`).join('\n        ')}
+      </ol>
+      <details><summary>${esc(copy.help)}</summary><p>${esc(copy.answer)}</p></details>
+      <p class="thanks">${esc(copy.thanks)}</p>
+    </div>
+  </main>
+</body>
+</html>
+`);
+  }
+}
+
+writeTesterPages();
 writeUtilityPages();
 writeRobotsAndSitemap();
 writeAssets();

@@ -1,0 +1,33 @@
+@import url('/styles/tokens.css');
+
+* { box-sizing: border-box; }
+body {
+  margin: auto;
+  max-width: 1080px;
+  padding: 0 clamp(16px, 5vw, 56px) 36px;
+  background: var(--vivapantry-paper);
+  color: var(--vivapantry-ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+header, .brand, li a { display: flex; align-items: center; gap: 10px; }
+header { justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--vivapantry-line); }
+header a, summary { padding: 12px 0; color: var(--vivapantry-green-dark); font-weight: 650; }
+.brand { padding: 0; font-size: 1.2rem; text-decoration: none; color: inherit; }
+main { display: grid; gap: 22px; margin-top: 28px; }
+strong { color: var(--vivapantry-green-dark); font-size: .83rem; text-transform: uppercase; letter-spacing: .08em; }
+h1 { font-size: clamp(2rem, 6vw, 3.6rem); letter-spacing: -.045em; line-height: 1.06; margin: 12px 0; }
+p { margin: 8px 0 0; }
+.hint, li p { color: #495a50; font-size: .94rem; }
+ol { list-style: none; padding: 0; margin: 0; }
+li { margin-bottom: 18px; }
+li a { background: var(--vivapantry-green-dark); color: white; font-weight: 650; text-decoration: none; padding: 12px 16px; border-radius: 14px; }
+li a:hover { background: #236936; }
+span { flex: none; border-radius: 50%; background: var(--vivapantry-green-soft); color: var(--vivapantry-green-dark); width: 28px; text-align: center; line-height: 28px; }
+li svg { margin-left: auto; flex: none; }
+summary { cursor: pointer; }
+.thanks { padding: 16px; background: var(--vivapantry-green-soft); border-radius: 14px; }
+:focus-visible { outline: 3px solid #2068ac; outline-offset: 4px; }
+@media (min-width: 800px) {
+  main { grid-template-columns: 1fr 1.15fr; gap: 7%; margin-top: 8vh; }
+  section p { font-size: 1.15rem; }
+}

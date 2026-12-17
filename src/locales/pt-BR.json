@@ -1,4 +1,26 @@
 {
+  "testers": {
+    "title": "Ajude a testar o VivaPantry",
+    "intro": "Que bom ter você aqui antes do lançamento! Use a mesma conta do Google nas três etapas, inclusive na Play Store.",
+    "steps": [
+      [
+        "Entrar no Grupo do Google",
+        "Toque em “Participar do grupo” para ter acesso. Se preferir, escolha “Nenhum e-mail”."
+      ],
+      [
+        "Participar do teste",
+        "Na página do Google Play, toque em “Tornar-se um testador” para confirmar sua participação."
+      ],
+      [
+        "Instalar o VivaPantry",
+        "No seu celular Android, toque em “Instalar”. Experimente montar a lista da próxima ida ao mercado."
+      ]
+    ],
+    "help": "O app aparece como indisponível?",
+    "answer": "Confira se a conta da Play Store é a mesma que você usou para entrar no grupo. Se acabou de entrar, aguarde alguns minutos e tente de novo.",
+    "thanks": "Por favor, fique no grupo e no teste por pelo menos 14 dias. Depois, me conta pelo WhatsApp como foi!",
+    "returnHint": "Cada etapa abre em outra janela ou app. Volte aqui para continuar."
+  },
   "nav": {
     "home": "Início",
     "homeAria": "Página inicial do VivaPantry",
