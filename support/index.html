@@ -15,28 +15,34 @@
   <meta property="og:title" content="Support | VivaPantry">
   <meta property="og:description" content="Get help with VivaPantry login, receipts, meal plans, grocery lists, and account deletion.">
   <meta property="og:url" content="https://vivapantry.com/support/">
-  <meta property="og:image" content="https://vivapantry.com/assets/Mainicon.png">
+  <meta property="og:image" content="https://vivapantry.com/assets/images/social-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Support | VivaPantry">
   <meta name="twitter:description" content="Get help with VivaPantry login, receipts, meal plans, grocery lists, and account deletion.">
-  <meta name="twitter:image" content="https://vivapantry.com/assets/Mainicon.png">
+  <meta name="twitter:image" content="https://vivapantry.com/assets/images/social-en.jpg">
   <meta name="theme-color" content="#4CAF50">
-  <link rel="icon" type="image/png" href="/assets/Mainicon.png">
-  <link rel="apple-touch-icon" href="/assets/Mainicon.png">
-  <link rel="stylesheet" href="/styles.css?v=37ebe8ec22eb">
+  <link rel="icon" type="image/png" href="/assets/vivapantry-icon-96.png">
+  <link rel="apple-touch-icon" href="/assets/vivapantry-icon-96.png">
+  <link rel="stylesheet" href="/styles.css?v=bce6138835d5">
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"VivaPantry","url":"https://vivapantry.com","logo":"https://vivapantry.com/assets/Mainicon.png","email":"support@vivapantry.com"}</script></head>
-<body>
+<body data-marketing-page="support" data-locale="en">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="VivaPantry home">
-      <img src="/assets/Mainicon.png" width="40" height="40" alt="">
+    <a class="brand" href="/en/" aria-label="VivaPantry home">
+      <img src="/assets/vivapantry-icon-96.png" width="40" height="40" alt="">
       <span>VivaPantry</span>
     </a>
+    <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <div class="header-nav" id="site-nav">
     <nav class="nav" aria-label="Primary navigation">
-      <a href="/#features">Features</a>
-      <a href="/#how-it-works">How it works</a>
+      <a href="/en/#features">Features</a>
+      <a href="/en/#how-it-works">How it works</a>
       <a href="/en/pricing/">Pricing</a>
+      <a href="/support/">Help centre</a>
     </nav>
     <details class="language-menu">
       <summary>English</summary>
@@ -46,47 +52,52 @@
       <a href="/pt-BR/support/" hreflang="pt-BR" lang="pt-BR">Português Brasil</a>
     </nav>
     </details>
-    <a class="app-cta" href="/app/sign-in/">Web app</a>
-    <a class="app-cta header-action primary" href="mailto:support@vivapantry.com?subject=VivaPantry%20app%20access" aria-description="Android app. Public Google Play and iOS availability are unconfirmed. The button opens a draft email to support about access for your device.">Request app access</a>
+    <a class="app-cta" href="/sign-in/" data-track="sign_in_click">Sign in</a>
+    <a class="app-cta header-action primary" href="/testers/?lang=en" data-track="tester_guide_click">Join the Android test</a>
+    </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="page-hero">
       <p class="eyebrow">Support</p>
       <h1>VivaPantry Support</h1>
-      <p class="lead">For VivaPantry support, email support@vivapantry.com and include the account email you use in the app.</p>
+      <p class="lead">Contact support: support@vivapantry.com.</p>
     </section>
+    <section class="content-section help-panel"><h2>Find help by topic</h2><div class="help-shortcuts">
+    <a href="/sign-in/">Account and password</a><a href="/reset-password/">Reset password</a><a href="/testers/?lang=en">Android testing</a><a href="/en/pricing/">Plans and billing</a><a href="/delete-account/">Delete account</a><a href="https://stats.uptimerobot.com/QNPCqWcCIi" target="_blank" rel="noopener noreferrer">Service status</a></div>
+    <h3>What to include in a support request</h3><p>Device and OS, app version, approximate time and time zone, the feature, what happened, and any visible error. Include a reference ID if the app shows one. Never send passwords, access tokens, payment details, private receipts or household data.</p><a class="button primary" data-track="support_click" href="mailto:support@vivapantry.com?subject=VivaPantry%20support&amp;body=Feature%20%2F%20issue%3A%0AApp%20version%3A%0ADevice%20and%20OS%3A%0AApproximate%20time%20and%20time%20zone%3A%0ASteps%20to%20reproduce%3A%0AExpected%20result%3A%0AActual%20result%20%2F%20visible%20error%3A%0AReference%20ID%20(if%20shown)%3A%0A">Open email template</a>
+    <nav class="topic-links" aria-label="Find help by topic"><a href="#contact">Contact</a><a href="#login">Login help</a><a href="#receipts">Receipts</a><a href="#meal-plans">Meal plans</a><a href="#grocery-lists">Grocery lists</a><a href="#voice-shopping">Voice shopping entry (coming soon)</a><a href="#third-party">Google and third-party services</a><a href="#account-deletion">Account deletion</a></nav></section>
     <section class="legal-content">
-      <article>
+      <article id="contact">
         <h2>Contact</h2>
         <p>Email <a href="mailto:support@vivapantry.com">support@vivapantry.com</a> for help with the app, your account, or data deletion requests.</p>
       </article>
-      <article>
+      <article id="login">
         <h2>Login help</h2>
         <p>If you cannot sign in, include the email address used for your VivaPantry account and a short description of what happened. Do not send passwords.</p>
       </article>
-      <article>
+      <article id="receipts">
         <h2>Receipts</h2>
         <p>For receipt scanning issues, describe the store, the receipt format, and whether the problem was image upload, item extraction, or price matching.</p>
       </article>
-      <article>
+      <article id="meal-plans">
         <h2>Meal plans</h2>
         <p>For meal plan issues, tell us whether the plan was generated by AI or created manually, and what result you expected.</p>
       </article>
-      <article>
+      <article id="grocery-lists">
         <h2>Grocery lists</h2>
         <p>For grocery list issues, mention whether the item came from a recipe, meal plan, receipt, manual entry, or voice entry when available.</p>
       </article>
-      <article>
+      <article id="voice-shopping">
         <h2>Voice shopping entry (coming soon)</h2>
         <p>This feature is planned for a future mobile app update. With internet access and microphone permission, tap the microphone, record up to 60 seconds, and stop. Review or edit the item names and quantities, then use Add items to save them to the selected list. This adds shopping items without marking them as bought.</p>
         <p>Each user account receives two successful free voice uses in total, separate from receipt and pantry scans. This allowance does not renew monthly or reset when you change lists or households. After the free allowance, the household that owns the selected list needs Premium. Usage limits are shown in the app.</p>
         <p>If a name or quantity is unclear, correct it in the preview before adding. For support, tell us your app version, the language spoken, and any error message; do not send a private recording unless support specifically asks for it.</p>
       </article>
-      <article>
+      <article id="third-party">
         <h2>Google and third-party services</h2>
         <p>For Google Maps, Google Drive, Google Play, or other third-party issues, describe the feature you used, the approximate time, the store/link/account involved if relevant, and any visible error message. Do not send passwords, API keys, access tokens, or full payment details.</p>
       </article>
-      <article>
+      <article id="account-deletion">
         <h2>Account deletion</h2>
         <p>You can request deletion from the Delete Account page or by emailing support with your app account email.</p>
       </article>
@@ -102,10 +113,13 @@
       <a href="/delete-account/">Delete Account</a>
       <a href="/sign-in/">Sign in</a>
       <a href="/create-account/">Sign up</a>
+      <a href="/testers/?lang=en" data-track="tester_guide_click">Android closed test</a>
+      <a href="https://stats.uptimerobot.com/QNPCqWcCIi" target="_blank" rel="noopener noreferrer">Service status</a>
     </nav>
     <p><a href="mailto:support@vivapantry.com">support@vivapantry.com</a></p>
     <p>© 2026 VivaPantry. All rights reserved.</p>
   </footer>
   <script src="/script.js" defer></script>
+  <script src="/site-ui.js" defer></script>
 </body>
 </html>

@@ -31,3 +31,8 @@ summary { cursor: pointer; }
   main { grid-template-columns: 1fr 1.15fr; gap: 7%; margin-top: 8vh; }
   section p { font-size: 1.15rem; }
 }
+.tester-languages { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; }
+.tester-languages a { font-size: .85rem; padding: 10px 0; }
+.tester-languages a[aria-current=true] { text-decoration: underline; }
+main a:not(li a) { color: var(--vivapantry-green-dark); font-weight: 650; overflow-wrap: anywhere; }
+@media(max-width:400px) { header { align-items: flex-start; flex-direction: column; gap: 3px; } .tester-languages { justify-content: flex-start; } }

@@ -11,9 +11,12 @@ const stylesheetHref = `/styles.css?v=${stylesheetVersion}`;
 const siteUrl = 'https://vivapantry.com';
 const supportEmail = 'support@vivapantry.com';
 const accessHref = `mailto:${supportEmail}?subject=VivaPantry%20app%20access`;
-const logoPath = '/assets/Mainicon.png';
-const ogImage = `${siteUrl}${logoPath}`;
-const appVersion = '1.0.2';
+const statusHref = 'https://stats.uptimerobot.com/QNPCqWcCIi';
+const testerPath = locale => locale === 'en' ? '/testers/?lang=en' : `/${locale}/testers/`;
+const supportMail = (subject, body = '') => `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}${body ? '&body=' + encodeURIComponent(body) : ''}`;
+const logoPath = '/assets/vivapantry-icon-96.png';
+const ogImage = `${siteUrl}/assets/Mainicon.png`;
+const socialImage = locale => `${siteUrl}/assets/images/social-${locale}.jpg`;
 const androidPackage = 'com.riaan.vivapantry';
 const currentYear = new Date().getFullYear();
 const webAppEntry = '/app/sign-in/';
@@ -43,7 +46,8 @@ const locales = {
   },
 };
 
-const pageKeys = ['pricing', 'privacy', 'terms', 'support', 'delete-account'];
+const guideKeys = ['pantry-guide', 'meal-planning-guide', 'shopping-list-guide'];
+const pageKeys = ['pricing', 'privacy', 'terms', 'support', 'delete-account', ...guideKeys];
 const pageSlugs = {
   home: '',
   pricing: 'pricing',
@@ -55,7 +59,7 @@ const pageSlugs = {
 
 const canonicalPaths = {
   en: {
-    home: '/',
+    home: '/en/',
     pricing: '/en/pricing/',
     privacy: '/privacy/',
     terms: '/terms/',
@@ -79,6 +83,13 @@ const canonicalPaths = {
     'delete-account': '/pt-BR/delete-account/',
   },
 };
+
+for (const locale of Object.keys(locales)) {
+  for (const key of guideKeys) {
+    canonicalPaths[locale][key] = `/${locale}/${key}/`;
+    pageSlugs[key] = key;
+  }
+}
 
 const h1Overrides = {
   en: {
@@ -128,7 +139,7 @@ function alternates(key) {
       ['en', homeUrlFor('en')],
       ['es', homeUrlFor('es')],
       ['pt-BR', homeUrlFor('pt-BR')],
-      ['x-default', urlFor('en', 'home')],
+      ['x-default', `${siteUrl}/`],
     ];
   }
 
@@ -164,27 +175,33 @@ ${alternateTags}
   <meta property="og:title" content="${attr(pageTitle)}">
   <meta property="og:description" content="${attr(description)}">
   <meta property="og:url" content="${attr(canonical)}">
-  <meta property="og:image" content="${attr(ogImage)}">
+  <meta property="og:image" content="${attr(socialImage(locale))}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="${locale === 'pt-BR' ? 'pt_BR' : locale === 'es' ? 'es_ES' : 'en_US'}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${attr(pageTitle)}">
   <meta name="twitter:description" content="${attr(description)}">
-  <meta name="twitter:image" content="${attr(ogImage)}">
+  <meta name="twitter:image" content="${attr(socialImage(locale))}">
   <meta name="theme-color" content="#4CAF50">
   <link rel="icon" type="image/png" href="${logoPath}">
   <link rel="apple-touch-icon" href="${logoPath}">
   <link rel="stylesheet" href="${stylesheetHref}">
 ${schema}</head>
-<body>
+<body data-marketing-page="${attr(key)}" data-locale="${attr(locale)}">
   <a class="skip-link" href="#main">${esc(nav.skipToContent)}</a>
   <header class="site-header">
     <a class="brand" href="${hrefFor(locale, 'home')}" aria-label="${attr(nav.homeAria ?? 'VivaPantry home')}">
       <img src="${logoPath}" width="40" height="40" alt="">
       <span>VivaPantry</span>
     </a>
+    <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>${esc(nav.menu)} <span aria-hidden="true">☰</span></button>
+    <div class="header-nav" id="site-nav">
     <nav class="nav" aria-label="${attr(nav.primary ?? 'Primary navigation')}">
       <a href="${hrefFor(locale, 'home')}#features">${esc(nav.features)}</a>
       <a href="${hrefFor(locale, 'home')}#how-it-works">${esc(nav.howItWorks)}</a>
       <a href="${hrefFor(locale, 'pricing')}">${esc(nav.pricing)}</a>
+      <a href="${hrefFor(locale, 'support')}">${esc(nav.support)}</a>
     </nav>
     <details class="language-menu">
       <summary>${esc(data.language[locale])}</summary>
@@ -194,8 +211,9 @@ ${schema}</head>
         .join('\n      ')}
     </nav>
     </details>
-    <a class="app-cta" href="${webAppEntry}">${esc(data.webAccess.openWeb)}</a>
-    <a class="app-cta header-action primary" href="${accessHref}" aria-description="${attr(data.access.note)}">${esc(data.access.label)}</a>
+    <a class="app-cta" href="${utilityPathFor(locale, 'signIn')}" data-track="sign_in_click">${esc(data.webAccess.signIn)}</a>
+    <a class="app-cta header-action primary" href="${testerPath(locale)}" data-track="tester_guide_click">${esc(data.access.label)}</a>
+    </div>
   </header>
   <main id="main" tabindex="-1">
 ${body}
@@ -210,11 +228,14 @@ ${body}
       <a href="${hrefFor(locale, 'delete-account')}">${esc(data.footer.deleteAccount)}</a>
       <a href="${utilityPathFor(locale, 'signIn')}">${esc(data.webAccess.signIn)}</a>
       <a href="${utilityPathFor(locale, 'createAccount')}">${esc(data.webAccess.createAccount)}</a>
+      <a href="${testerPath(locale)}" data-track="tester_guide_click">${esc(data.marketing.tester.stage)}</a>
+      <a href="${statusHref}" target="_blank" rel="noopener noreferrer">${esc(data.marketing.help.status)}</a>
     </nav>
     <p><a href="mailto:${supportEmail}">${supportEmail}</a></p>
     <p>${formatCopyright(data.footer.copyright)}</p>
   </footer>
   <script src="/script.js" defer></script>
+  <script src="/site-ui.js" defer></script>
 </body>
 </html>
 `;
@@ -242,7 +263,6 @@ function jsonLdTags(locale, key) {
     name: 'VivaPantry',
     applicationCategory: 'LifestyleApplication',
     operatingSystem: 'Android',
-    softwareVersion: appVersion,
     identifier: androidPackage,
     url: siteUrl,
     description: locales[locale].data.meta.home.description,
@@ -253,8 +273,19 @@ function jsonLdTags(locale, key) {
     .join('\n');
 }
 
-function accessButton(access) {
-  return `<a class="button primary" href="${accessHref}" aria-describedby="access-note">${esc(access.label)}</a>`;
+function accessButton(locale, described = true) {
+  return `<a class="button primary" href="${testerPath(locale)}" data-track="tester_guide_click"${described ? ' aria-describedby="access-note"' : ''}>${esc(locales[locale].data.access.label)}</a>`;
+}
+function webButton(locale) {
+  return `<a class="button secondary" href="${utilityPathFor(locale, 'app')}" data-track="web_app_click">${esc(locales[locale].data.webAccess.openWeb)}</a>`;
+}
+function guidesLinks(locale) {
+  const t = locales[locale].data.marketing.guides;
+  return `<section class="content-section guide-section"><h2>${esc(t.label)}</h2><div class="guide-grid">${t.items.map((g,i) => `<a href="${hrefFor(locale, guideKeys[i])}"><strong>${esc(g.title)}</strong><span aria-hidden="true">→</span></a>`).join('')}</div></section>`;
+}
+function closingCTA(locale) {
+ const t = locales[locale].data.home;
+ return `<section class="content-section closing-cta"><h2>${esc(t.closingTitle)}</h2><p>${esc(t.closingText)}</p><div class="hero-actions">${accessButton(locale,false)}${webButton(locale)}</div></section>`;
 }
 
 function screenshot({ name, width, height, smallWidth, sizes, alt, caption, hero = false }) {
@@ -288,10 +319,11 @@ function homeBody(locale) {
         <h1>${esc(t.heroTitle)}</h1>
         <p class="lead">${esc(t.heroText)}</p>
         <div class="hero-actions">
-          ${accessButton(access)}
-          <a class="button secondary" href="#how-it-works">${esc(t.secondaryCta)}</a>
+          ${accessButton(locale)}
+          ${webButton(locale)}
         </div>
-        <p class="access-note" id="access-note">${esc(access.note)}</p>
+        <p class="access-note" id="access-note">${esc(access.note)} <a href="${accessHref}">${esc(access.help)}</a></p>
+        <p class="jump-link"><a href="#how-it-works">${esc(t.secondaryCta)} <span aria-hidden="true">↓</span></a></p>
       </div>
       <div class="hero-showcase">
         ${screenshot({ name: 'app-home-en', width: 458, height: 994, smallWidth: 320, sizes: '(max-width: 600px) 235px, 248px', alt: t.previewAlt, caption: t.previewCaption, hero: true })}
@@ -316,6 +348,7 @@ function homeBody(locale) {
       <h2>${esc(t.walkthroughTitle)}</h2>
       <ol class="step-list">
         ${t.steps.map((item) => `<li>
+          <img src="/assets/icons/${['pantry', 'meal-plan', 'shopping-list'][t.steps.indexOf(item)]}.svg" width="40" height="40" alt="" loading="lazy">
           <h3>${esc(item.title)}</h3>
           <p>${esc(item.text)}</p>
         </li>`).join('\n        ')}
@@ -330,13 +363,15 @@ function homeBody(locale) {
         </article>`).join('\n        ')}
       </div>
     </section>
+    ${guidesLinks(locale)}
     <section class="content-section faq-section">
       <h2>${esc(t.faqTitle)}</h2>
       ${t.faq.map((item, index) => `<details>
         <summary>${esc(item.title)}</summary>
         <p>${esc(item.text ?? access.note)}${faqLinks[index] ? ` <a href="${faqLinks[index][0]}">${esc(faqLinks[index][1])}</a>` : ''}</p>
       </details>`).join('\n      ')}
-    </section>`;
+    </section>
+    ${closingCTA(locale)}`;
 }
 
 function parseSections(value) {
@@ -350,15 +385,22 @@ function legalBody(locale, key) {
   const t = locales[locale].data[key];
   const title = h1Overrides[locale]?.[key] ?? t.title;
   const sections = parseSections(t.sections);
+  const help = locales[locale].data.marketing.help;
+  const anchors = key === 'support' ? ['contact','login','receipts','meal-plans','grocery-lists','voice-shopping','third-party','account-deletion'] : [];
+  const helpTop = key === 'support' ? `<section class="content-section help-panel"><h2>${esc(help.jump)}</h2><div class="help-shortcuts">
+    <a href="${utilityPathFor(locale,'signIn')}">${esc(help.account)}</a><a href="${utilityPathFor(locale,'resetPassword')}">${esc(locales[locale].data.accountAccess.resetPassword)}</a><a href="${testerPath(locale)}">${esc(help.testers)}</a><a href="${hrefFor(locale,'pricing')}">${esc(help.billing)}</a><a href="${hrefFor(locale,'delete-account')}">${esc(help.deletion)}</a><a href="${statusHref}" target="_blank" rel="noopener noreferrer">${esc(help.status)}</a></div>
+    <h3>${esc(help.requestTitle)}</h3><p>${esc(help.requestText)}</p><a class="button primary" data-track="support_click" href="${attr(supportMail('VivaPantry support', help.templateBody))}">${esc(help.template)}</a>
+    <nav class="topic-links" aria-label="${attr(help.jump)}">${sections.map((parts,i)=>`<a href="#${anchors[i] || `topic-${i}`}">${esc(parts[0])}</a>`).join('')}</nav></section>` : '';
+  const deleteTop = key === 'delete-account' ? `<section class="content-section help-panel"><a class="button primary" href="${attr(supportMail(locale === 'pt-BR' ? 'Excluir minha conta' : locale === 'es' ? 'Eliminar mi cuenta' : 'Delete my account'))}">${esc(help.deleteRequest)}</a><p>${esc(help.deletionNote)}</p><p><a href="${hrefFor(locale,'privacy')}">${esc(help.privacy)}</a></p></section>` : '';
   return `    <section class="page-hero">
       <p class="eyebrow">${esc(t.eyebrow)}</p>
       <h1>${esc(title)}</h1>
       <p class="lead">${esc(t.lead)}</p>
     </section>
-    <section class="legal-content">
-      ${sections.map((parts) => {
+${helpTop || deleteTop ? `    ${helpTop}${deleteTop}\n` : ''}    <section class="legal-content">
+      ${sections.map((parts, i) => {
         const [heading, ...items] = parts;
-        return `<article>
+        return `<article${key === 'support' ? ` id="${anchors[i] || `topic-${i}`}"` : ''}>
         <h2>${esc(heading)}</h2>
         ${items.map((item) => renderLegalItem(item)).join('\n        ')}
       </article>`;
@@ -367,11 +409,12 @@ function legalBody(locale, key) {
 }
 
 function pricingBody(locale) {
-  const { pricing: t, access, footer } = locales[locale].data;
+  const { pricing: t, access, footer, marketing } = locales[locale].data;
+  const c = marketing.pricing;
   return `    <section class="page-hero pricing-hero">
       <h1>${esc(t.title)}</h1>
       <p class="lead">${esc(t.lead)}</p>
-      <div class="hero-actions">${accessButton(access)}</div>
+      <div class="hero-actions">${accessButton(locale)}</div>
       <p class="access-note" id="access-note">${esc(access.note)}</p>
     </section>
     <div class="pricing-grid">
@@ -381,15 +424,13 @@ function pricingBody(locale) {
       </article>
       <article class="pricing-card featured">
         <h2>${esc(t.premiumTitle)}</h2>
-        <p class="price-line">${esc(t.premiumPrice)}</p>
+        <p class="price-line">${esc(t.premiumPrice)}</p><p>${esc(c.includes)}</p>
         <ul>${t.premiumItems.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
       </article>
     </div>
+    <section class="content-section compare-section"><h2>${esc(c.title)}</h2><table class="plan-table"><thead><tr><th scope="col">${esc(c.feature)}</th><th scope="col">${esc(t.freeTitle)}</th><th scope="col">${esc(t.premiumTitle)}</th></tr></thead><tbody>${[[c.core,c.included,c.included],[c.receipts,c.freeLimit,c.premiumLimit],[c.ai,c.excluded,c.included]].map(([n,f,p])=>`<tr><th scope="row">${esc(n)}</th><td>${esc(f)}</td><td>${esc(p)}</td></tr>`).join('')}</tbody></table></section>
     <div class="content-section pricing-note">
-      <section>
-        <h2>${esc(t.plannedTitle)}</h2>
-        <p>${esc(t.voiceNote)}</p>
-      </section>
+      <details><summary>${esc(t.plannedTitle)}</summary><p>${esc(t.voiceNote)}</p><p><a href="${hrefFor(locale,'support')}#voice-shopping">${esc(c.roadmap)}</a></p></details>
       <section>
         <h2>${esc(t.billingTitle)}</h2>
         <p>${esc(t.note)}</p>
@@ -407,6 +448,10 @@ function renderLegalItem(item) {
 }
 
 function pageBody(locale, key) {
+  if (guideKeys.includes(key)) {
+    const g = locales[locale].data.marketing.guides.items[guideKeys.indexOf(key)];
+    return `<section class="page-hero"><h1>${esc(g.title)}</h1><p class="lead">${esc(g.headline)}</p></section><section class="legal-content"><article><p>${esc(g.intro)}</p><ol>${g.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol><p>${esc(g.example)}</p><a class="button primary" href="${testerPath(locale)}" data-track="tester_guide_click">${esc(locales[locale].data.access.label)}</a><p class="access-note">${esc(locales[locale].data.access.note)}</p></article></section>${guidesLinks(locale)}`;
+  }
   if (key === 'pricing') {
     return pricingBody(locale);
   }
@@ -423,6 +468,7 @@ function safeInline(value) {
 }
 
 function pageMeta(locale, key) {
+  if (guideKeys.includes(key)) { const g = locales[locale].data.marketing.guides.items[guideKeys.indexOf(key)]; return { title: `${g.title} | VivaPantry`, description: g.intro }; }
   const meta = locales[locale].data.meta[key];
   return {
     title: meta.title,
@@ -495,7 +541,7 @@ function writeCanonicalPages() {
       const canonicalPath = canonicalPaths[locale][key].replace(/^\/|\/$/g, '');
       writePage(`${canonicalPath}/index.html`, html);
 
-      if (locale === 'en') {
+      if (locale === 'en' && !guideKeys.includes(key)) {
         writePage(`${pageSlugs[key]}.html`, aliasPage({
           filePath: `${pageSlugs[key]}.html`,
           title: meta.title,
@@ -517,7 +563,7 @@ function writeCanonicalPages() {
     }
   }
 
-  for (const key of ['home', ...pageKeys]) {
+  for (const key of ['home', ...pageKeys.filter(k=>!guideKeys.includes(k))]) {
     const target = urlFor('pt-BR', key);
     const filePath = key === 'home' ? 'pt/index.html' : `pt/${pageSlugs[key]}/index.html`;
     writePage(filePath, aliasPage({
@@ -601,7 +647,7 @@ ${scriptHtml}</body>
         eyebrow: t.eyebrow,
         heading: copy.heading,
         text: copy.text,
-        actions: [{ kind: 'primary', href: webAppEntry, label: t.openApp }, helpAction],
+        actions: [{ kind: 'primary', href: webAppEntry, label: t.openApp }, helpAction, { href: hrefFor(locale,'home'), label: t.backHome }],
       }));
     }
 
@@ -689,7 +735,6 @@ ${scriptHtml}</body>
 
 function writeRobotsAndSitemap() {
   const sitemapUrls = [
-    ['en-root', 'home'],
     ['en', 'home'],
     ['es', 'home'],
     ['pt-BR', 'home'],
@@ -756,6 +801,7 @@ function writeAssets() {
   writePage('styles.css', stylesheet);
 
   writePage('script.js', readFileSync(path.join(root, 'src/language-navigation.js'), 'utf8'));
+  writePage('site-ui.js', readFileSync(path.join(root, 'src/site-ui.js'), 'utf8'));
 
   writePage('supabase-web-config.js', `window.VivaPantrySupabaseConfig = {
   supabaseUrl: '',
@@ -915,10 +961,11 @@ function writeTesterPages() {
     `https://play.google.com/apps/testing/${androidPackage}`,
     `https://play.google.com/store/apps/details?id=${androidPackage}`,
   ];
-  for (const lang of ['en', 'pt-BR']) {
-    const pt = lang === 'pt-BR';
+  for (const lang of ['en', 'pt-BR', 'es']) {
     const copy = locales[lang].data.testers;
-    const route = pt ? 'pt-BR/testers/' : 'testers/';
+    const route = lang === 'en' ? 'testers/' : `${lang}/testers/`;
+    const m = locales[lang].data.marketing;
+    const feedback = m.help;
     writePage(route + 'index.html', `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -927,40 +974,43 @@ function writeTesterPages() {
   <meta name="robots" content="noindex">
   <title>${esc(copy.title)} · Android</title>
   <meta property="og:title" content="VivaPantry · Android">
-  <meta property="og:description" content="Join the test · Participe do teste">
-  <meta property="og:image" content="${ogImage}">
+  <meta property="og:description" content="${attr(copy.intro)}">
+  <meta property="og:image" content="${socialImage(lang)}">
   <meta property="og:url" content="${siteUrl}/${route}">
   <link rel="icon" href="${logoPath}">
-${pt ? '' : `<script>
+${lang === 'en' ? `<script>
     if (new URLSearchParams(location.search).get('lang') !== 'en' && /^pt(-|$)/i.test(navigator.language)) {
-      location.replace('/pt-BR/testers/');
+      location.replace('/pt-BR/testers/' + location.search + location.hash);
     }
-  </script>`}
+  </script>` : ''}
   <link rel="stylesheet" href="/styles/testers.css">
 </head>
-<body>
+<body data-marketing-page="testers" data-locale="${lang}">
   <header>
     <a class="brand" href="/${lang}/"><img src="${logoPath}" width="40" height="40" alt="">VivaPantry</a>
-    ${pt ? '<a lang="en" href="/testers/?lang=en">English</a>' : '<a lang="pt-BR" href="/pt-BR/testers/">Português</a>'}
+    <nav class="tester-languages" aria-label="${attr(locales[lang].data.language.label)}">${Object.keys(locales).map(l=>`<a lang="${l}" hreflang="${l}" href="${testerPath(l)}"${l===lang?' aria-current="true"':''}>${esc(locales[lang].data.language[l])}</a>`).join('')}</nav>
   </header>
   <main>
     <section>
-      <strong>Android · ${pt ? 'Teste fechado' : 'Closed test'}</strong>
+      <strong>${esc(m.tester.stage)}</strong>
       <h1>${esc(copy.title)}</h1>
       <p>${esc(copy.intro)}</p>
-      <p class="hint">${esc(copy.returnHint)}</p>
+      <p class="hint">${esc(copy.returnHint)}</p><p class="hint">${esc(m.tester.availability)}</p>
     </section>
     <div>
       <ol>
         ${copy.steps.map(([label, hint], i) => `<li>
-          <a href="${links[i]}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${i+1}</span>${esc(label)}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16L16 4M5 4H16V15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a href="${links[i]}" data-track="${['join_group_click','opt_in_click','store_click'][i]}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${i+1}</span>${esc(label)}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16L16 4M5 4H16V15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
           <p>${esc(hint)}</p>
         </li>`).join('\n        ')}
       </ol>
       <details><summary>${esc(copy.help)}</summary><p>${esc(copy.answer)}</p></details>
       <p class="thanks">${esc(copy.thanks)}</p>
+      <p><a href="${hrefFor(lang,'support')}" data-track="support_click">${esc(m.tester.feedback)}</a></p>
+      <p><a href="${hrefFor(lang,'home')}">${esc(m.tester.back)}</a></p>
     </div>
   </main>
+  <script src="/site-ui.js" defer></script>
 </body>
 </html>
 `);

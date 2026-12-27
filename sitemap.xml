@@ -1,13 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://vivapantry.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vivapantry.com/en/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://vivapantry.com/es/" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vivapantry.com/pt-BR/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vivapantry.com/" />
-  </url>
-  <url>
     <loc>https://vivapantry.com/en/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://vivapantry.com/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://vivapantry.com/es/" />
@@ -132,5 +125,68 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vivapantry.com/es/delete-account/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vivapantry.com/pt-BR/delete-account/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vivapantry.com/delete-account/" />
+  </url>
+  <url>
+    <loc>https://vivapantry.com/en/pantry-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vivapantry.com/en/pantry-guide/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://vivapantry.com/es/pantry-guide/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vivapantry.com/pt-BR/pantry-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vivapantry.com/en/pantry-guide/" />
+  </url>
+  <url>
+    <loc>https://vivapantry.com/es/pantry-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vivapantry.com/en/pantry-guide/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://vivapantry.com/es/pantry-guide/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vivapantry.com/pt-BR/pantry-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vivapantry.com/en/pantry-guide/" />
+  </url>
+  <url>
+    <loc>https://vivapantry.com/pt-BR/pantry-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vivapantry.com/en/pantry-guide/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://vivapantry.com/es/pantry-guide/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vivapantry.com/pt-BR/pantry-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vivapantry.com/en/pantry-guide/" />
+  </url>
+  <url>
+    <loc>https://vivapantry.com/en/meal-planning-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vivapantry.com/en/meal-planning-guide/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://vivapantry.com/es/meal-planning-guide/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vivapantry.com/pt-BR/meal-planning-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vivapantry.com/en/meal-planning-guide/" />
+  </url>
+  <url>
+    <loc>https://vivapantry.com/es/meal-planning-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vivapantry.com/en/meal-planning-guide/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://vivapantry.com/es/meal-planning-guide/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vivapantry.com/pt-BR/meal-planning-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vivapantry.com/en/meal-planning-guide/" />
+  </url>
+  <url>
+    <loc>https://vivapantry.com/pt-BR/meal-planning-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vivapantry.com/en/meal-planning-guide/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://vivapantry.com/es/meal-planning-guide/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vivapantry.com/pt-BR/meal-planning-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vivapantry.com/en/meal-planning-guide/" />
+  </url>
+  <url>
+    <loc>https://vivapantry.com/en/shopping-list-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vivapantry.com/en/shopping-list-guide/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://vivapantry.com/es/shopping-list-guide/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vivapantry.com/pt-BR/shopping-list-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vivapantry.com/en/shopping-list-guide/" />
+  </url>
+  <url>
+    <loc>https://vivapantry.com/es/shopping-list-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vivapantry.com/en/shopping-list-guide/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://vivapantry.com/es/shopping-list-guide/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vivapantry.com/pt-BR/shopping-list-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vivapantry.com/en/shopping-list-guide/" />
+  </url>
+  <url>
+    <loc>https://vivapantry.com/pt-BR/shopping-list-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vivapantry.com/en/shopping-list-guide/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://vivapantry.com/es/shopping-list-guide/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vivapantry.com/pt-BR/shopping-list-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vivapantry.com/en/shopping-list-guide/" />
   </url>
 </urlset>

@@ -9,7 +9,7 @@
     "pricing": "Precios",
     "privacy": "Privacidad",
     "terms": "Términos",
-    "support": "Soporte",
+    "support": "Centro de ayuda",
     "deleteAccount": "Eliminar cuenta",
     "skipToContent": "Saltar al contenido"
   },
@@ -50,8 +50,8 @@
     }
   },
   "home": {
-    "heroTitle": "¿Qué hay para cenar? Empieza con lo que ya tienes.",
-    "heroText": "Reúne tu despensa, tus recetas favoritas y tus ideas de comidas. Decide qué cocinar y qué añadir a tu lista de compras.",
+    "heroTitle": "Planifica tus comidas con lo que ya tienes en casa.",
+    "heroText": "Conecta tu despensa, recetas favoritas y lista de compras. Decide qué cocinar y descubre qué necesitas comprar.",
     "secondaryCta": "Descubre cómo funciona",
     "previewAlt": "Pantalla de inicio de VivaPantry con la próxima comida, los ingredientes que faltan y el progreso de las compras",
     "previewCaption": "Captura de la app con la interfaz en inglés.",
@@ -117,7 +117,9 @@
         "title": "¿Cómo usa VivaPantry mis datos?",
         "text": "VivaPantry usa tus datos para ofrecer funciones como la gestión de la despensa y la planificación de comidas. Puede compartir información pertinente con proveedores de servicios cuando usas funciones como la IA."
       }
-    ]
+    ],
+    "closingTitle": "¿Listo para simplificar tu cocina?",
+    "closingText": "Prueba VivaPantry en la prueba cerrada de Android o explora la app web."
   },
   "webAccess": {
     "navLabel": "Acceso web de VivaPantry",
@@ -215,15 +217,15 @@
   },
   "support": {
     "eyebrow": "Soporte",
-    "title": "Estamos aquí para ayudarte.",
-    "lead": "Para soporte de VivaPantry, escribe a support@vivapantry.com e incluye el correo de la cuenta que usas en la app.",
+    "title": "Centro de ayuda",
+    "lead": "Contactar con soporte: support@vivapantry.com.",
     "sections": "Contacto||Escribe a <a href=\"mailto:support@vivapantry.com\">support@vivapantry.com</a> para ayuda con la app, tu cuenta o solicitudes de eliminación de datos.|||Ayuda con inicio de sesión||Si no puedes iniciar sesión, incluye el correo usado para tu cuenta VivaPantry y una breve descripción de lo ocurrido. No envíes contraseñas.|||Recibos||Para problemas de escaneo de recibos, describe la tienda, el formato del recibo y si el problema fue la carga de imagen, extracción de artículos o coincidencia de precios.|||Planes de comida||Para problemas con planes, indica si el plan fue generado por IA o creado manualmente, y qué resultado esperabas.|||Listas de compras||Para problemas con listas de compras, indica si el artículo provino de una receta, un plan de comidas, un recibo, una entrada manual o una entrada por voz cuando esté disponible.|||Entrada de compras por voz (próximamente)||La función está prevista para una futura actualización de la app móvil. Con conexión a internet y permiso para usar el micrófono, toca el micrófono, graba hasta 60 segundos y detén la grabación. Revisa o edita los nombres y las cantidades y usa Agregar artículos para guardarlos en la lista seleccionada. Esto agrega artículos sin marcarlos como comprados.||Cada cuenta de usuario recibe dos usos gratuitos de voz completados correctamente en total, separados de los escaneos de recibos y despensa. No se renuevan cada mes ni al cambiar de lista u hogar. Después de los usos gratuitos, el hogar al que pertenece la lista seleccionada necesita Premium. Los límites de uso se indican en la app.||Si un nombre o una cantidad no está claro, corrígelo en la vista previa antes de agregarlo. Para obtener soporte, indica la versión de la app, el idioma hablado y el mensaje de error; no envíes una grabación privada a menos que soporte te la solicite específicamente.|||Google y servicios de terceros||Para problemas con Google Maps, Google Drive, Google Play u otros servicios de terceros, describe la función usada, la hora aproximada, la tienda/enlace/cuenta involucrada si corresponde y cualquier mensaje de error visible. No envíes contraseñas, claves de API, tokens de acceso ni datos completos de pago.|||Eliminación de cuenta||Puedes solicitar la eliminación desde la página Eliminar cuenta o enviando un correo a soporte con el correo electrónico de tu cuenta."
   },
   "delete-account": {
     "eyebrow": "Eliminar cuenta",
     "title": "Eliminación de Cuenta VivaPantry",
     "lead": "Puedes solicitar la eliminación de tu cuenta VivaPantry y los datos asociados a ella.",
-    "sections": "Cómo solicitar la eliminación||1. Envía un correo a <a href=\"mailto:support@vivapantry.com\">support@vivapantry.com</a> con el asunto \"Eliminar mi cuenta\".<br>2. Incluye en el correo la dirección usada para crear tu cuenta en VivaPantry.<br>3. Nuestro equipo confirmará la recepción y procesará la solicitud.|||Datos que se eliminarán||La solicitud de eliminación cubre estas categorías:||Información de la cuenta|Datos de perfil y preferencias|Artículos de despensa|Listas de compras|Recetas creadas o guardadas|Planes de comida|Datos asociados al uso de la aplicación|||Datos que pueden conservarse temporalmente||Algunos registros técnicos, registros de seguridad, datos de prevención de fraude o información necesaria para cumplir obligaciones legales pueden conservarse por un período limitado.|||Tiempo de procesamiento||Después de la confirmación de la solicitud, la eliminación de la cuenta y los datos se procesará en un plazo de hasta 30 días.|||Preguntas||Si tienes preguntas, contacta por correo a <a href=\"mailto:support@vivapantry.com\">support@vivapantry.com</a>.|||Versión en inglés||Esta página también está disponible en <a href=\"/en/delete-account/\" lang=\"en\">inglés</a>."
+    "sections": "Cómo solicitar la eliminación||1. Envía un correo a <a href=\"mailto:support@vivapantry.com\">support@vivapantry.com</a> con el asunto \"Eliminar mi cuenta\".<br>2. Incluye en el correo la dirección usada para crear tu cuenta en VivaPantry.<br>3. Nuestro equipo confirmará la recepción y procesará la solicitud.|||Datos que se eliminarán||La solicitud de eliminación cubre estas categorías:||Información de la cuenta|Datos de perfil y preferencias|Artículos de despensa|Listas de compras|Recetas creadas o guardadas|Planes de comida|Datos asociados al uso de la aplicación|||Datos que pueden conservarse temporalmente||Algunos registros técnicos, registros de seguridad, datos de prevención de fraude o información necesaria para cumplir obligaciones legales pueden conservarse por un período limitado.|||Tiempo de procesamiento||Después de la confirmación de la solicitud, la eliminación de la cuenta y los datos se procesará en un plazo de hasta 30 días.|||Preguntas||Si tienes preguntas, contacta por correo a <a href=\"mailto:support@vivapantry.com\">support@vivapantry.com</a>."
   },
   "notFound": {
     "eyebrow": "404",
@@ -243,7 +245,116 @@
     "copyright": "© {year} VivaPantry. Todos los derechos reservados."
   },
   "access": {
-    "label": "Solicitar acceso a la app",
-    "note": "App para Android. La disponibilidad pública en Google Play y en iOS aún no está confirmada. El botón abre un borrador de correo para consultar al soporte sobre el acceso."
+    "label": "Participar en la prueba de Android",
+    "note": "Prueba cerrada de Android · Solo cuentas de Google elegibles. Lanzamiento público para Android e iOS aún sin confirmar.",
+    "help": "¿Preguntas sobre el acceso?"
+  },
+  "marketing": {
+    "help": {
+      "title": "Centro de ayuda",
+      "jump": "Encuentra ayuda por tema",
+      "contact": "Contactar con soporte",
+      "report": "Informar de un problema",
+      "status": "Estado de los servicios",
+      "account": "Cuenta y contraseña",
+      "testers": "Prueba de Android",
+      "billing": "Planes y facturación",
+      "deletion": "Eliminar cuenta",
+      "requestTitle": "Qué incluir en una solicitud de soporte",
+      "requestText": "Indica dispositivo y sistema, versión de la app, hora aproximada y zona horaria, función, qué ocurrió y cualquier error visible. Incluye un código de referencia si la app lo muestra. Nunca envíes contraseñas, tokens, datos de pago, recibos privados ni datos del hogar.",
+      "template": "Abrir plantilla de correo",
+      "feedback": "Envía comentarios o pregunta sobre el acceso.",
+      "deleteRequest": "Solicitar eliminación de cuenta",
+      "deletionNote": "Si tienes una suscripción, verifica por separado la cancelación en la tienda de aplicaciones. Consulta con soporte sobre los datos compartidos del hogar y los registros que deban conservarse.",
+      "back": "Volver a VivaPantry",
+      "privacy": "Lee la política de privacidad",
+      "templateBody": "Función / problema:\nVersión de la app:\nDispositivo y sistema:\nHora aproximada y zona horaria:\nPasos para reproducir:\nResultado esperado:\nResultado observado / error visible:\nCódigo de referencia (si aparece):\n"
+    },
+    "pricing": {
+      "title": "Compara los planes",
+      "feature": "Función",
+      "included": "Incluido",
+      "freeLimit": "1 / hogar / mes",
+      "premiumLimit": "50 / hogar / mes",
+      "excluded": "No incluido",
+      "core": "Despensa, recetas guardadas y listas de compras",
+      "receipts": "Escaneo de recibos",
+      "ai": "Planificación de comidas con IA",
+      "includes": "Todo lo del plan Gratis, más:",
+      "roadmap": "La entrada por voz está prevista para una futura actualización. Más información en el Centro de ayuda."
+    },
+    "guides": {
+      "label": "Guías prácticas",
+      "tester": "Consulta la guía de prueba",
+      "items": [
+        {
+          "title": "Organiza tu despensa",
+          "headline": "Empieza por una estantería, no por toda la cocina.",
+          "intro": "Un inventario pequeño de la despensa es más fácil de mantener que uno exhaustivo.",
+          "steps": [
+            "Elige alimentos de uso frecuente y registra cantidad y unidad.",
+            "Antes de comprar, comprueba qué alimentos se están agotando.",
+            "Al cocinar o guardar las compras, actualiza las cantidades reales."
+          ],
+          "example": "Ejemplo: si tienes arroz y frijoles pero necesitas tomate, añade solo el ingrediente que falta a la lista."
+        },
+        {
+          "title": "Planifica las comidas de la semana",
+          "headline": "Planifica algunas comidas antes de comprar.",
+          "intro": "Un menú flexible ayuda a aprovechar los alimentos perecederos y a tomar decisiones realistas.",
+          "steps": [
+            "Elige platos que te gustan y comprueba la despensa.",
+            "Guarda recetas y asigna algunas comidas a los días que piensas cocinar.",
+            "Revisa los ingredientes faltantes, las necesidades alimentarias y el tiempo de preparación."
+          ],
+          "example": "Ejemplo: planifica un plato de frijoles y pasta con verduras para dos noches; usa primero los ingredientes comunes."
+        },
+        {
+          "title": "Crea tu lista de compras",
+          "headline": "Crea la lista con lo que falta.",
+          "intro": "Una buena lista refleja las recetas elegidas y los alimentos que ya tienes.",
+          "steps": [
+            "Comprueba la despensa y el menú antes de añadir artículos.",
+            "Revisa las cantidades y agrupa los productos por categoría para facilitar las compras.",
+            "Marca los artículos comprados y revisa los datos del recibo antes de guardar el escaneo."
+          ],
+          "example": "Ejemplo: si una receta pide dos cebollas y tienes una, pon una cebolla en la lista."
+        }
+      ]
+    },
+    "tester": {
+      "stage": "Prueba cerrada de Android",
+      "thanks": "Si participas, permanece inscrito en la prueba durante al menos 14 días. Comparte tus comentarios con soporte.",
+      "availability": "El acceso depende de tu cuenta de Google y de tu país. El lanzamiento público no está confirmado.",
+      "feedback": "¿Necesitas ayuda o quieres compartir comentarios?",
+      "website": "Web",
+      "back": "Volver a la web"
+    },
+    "og": [
+      "Planifica comidas. Compra mejor.",
+      "Despensa, comidas y compras en un solo lugar."
+    ]
+  },
+  "testers": {
+    "title": "Ayúdanos a probar VivaPantry",
+    "intro": "Gracias por probar VivaPantry antes del lanzamiento. Usa la misma cuenta de Google en los tres pasos, incluida Play Store.",
+    "steps": [
+      [
+        "Únete al grupo de Google",
+        "Pulsa «Unirse al grupo». Puedes elegir no recibir correos."
+      ],
+      [
+        "Conviértete en tester",
+        "Pulsa «Convertirse en tester» en Google Play."
+      ],
+      [
+        "Instala VivaPantry",
+        "Pulsa «Instalar» en tu teléfono Android. Prueba una lista para tu próxima compra."
+      ]
+    ],
+    "help": "¿La app no está disponible?",
+    "answer": "Comprueba que Play Store usa la cuenta con la que te uniste. Si acabas de entrar, espera unos minutos e inténtalo de nuevo.",
+    "returnHint": "Cada paso se abre por separado. Vuelve aquí para realizar el siguiente.",
+    "thanks": "Si participas, permanece inscrito en la prueba durante al menos 14 días. Comparte tus comentarios con soporte."
   }
 }

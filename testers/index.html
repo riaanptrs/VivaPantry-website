@@ -6,47 +6,50 @@
   <meta name="robots" content="noindex">
   <title>Help test VivaPantry · Android</title>
   <meta property="og:title" content="VivaPantry · Android">
-  <meta property="og:description" content="Join the test · Participe do teste">
-  <meta property="og:image" content="https://vivapantry.com/assets/Mainicon.png">
+  <meta property="og:description" content="Thanks for trying VivaPantry before launch! Use the same Google account for all three steps, including the Play Store.">
+  <meta property="og:image" content="https://vivapantry.com/assets/images/social-en.jpg">
   <meta property="og:url" content="https://vivapantry.com/testers/">
-  <link rel="icon" href="/assets/Mainicon.png">
+  <link rel="icon" href="/assets/vivapantry-icon-96.png">
 <script>
     if (new URLSearchParams(location.search).get('lang') !== 'en' && /^pt(-|$)/i.test(navigator.language)) {
-      location.replace('/pt-BR/testers/');
+      location.replace('/pt-BR/testers/' + location.search + location.hash);
     }
   </script>
   <link rel="stylesheet" href="/styles/testers.css">
 </head>
-<body>
+<body data-marketing-page="testers" data-locale="en">
   <header>
-    <a class="brand" href="/en/"><img src="/assets/Mainicon.png" width="40" height="40" alt="">VivaPantry</a>
-    <a lang="pt-BR" href="/pt-BR/testers/">Português</a>
+    <a class="brand" href="/en/"><img src="/assets/vivapantry-icon-96.png" width="40" height="40" alt="">VivaPantry</a>
+    <nav class="tester-languages" aria-label="Language"><a lang="en" hreflang="en" href="/testers/?lang=en" aria-current="true">English</a><a lang="es" hreflang="es" href="/es/testers/">Español</a><a lang="pt-BR" hreflang="pt-BR" href="/pt-BR/testers/">Português Brasil</a></nav>
   </header>
   <main>
     <section>
-      <strong>Android · Closed test</strong>
+      <strong>Android closed test</strong>
       <h1>Help test VivaPantry</h1>
       <p>Thanks for trying VivaPantry before launch! Use the same Google account for all three steps, including the Play Store.</p>
-      <p class="hint">Each step opens separately. Return here for the next one.</p>
+      <p class="hint">Each step opens separately. Return here for the next one.</p><p class="hint">Access depends on your Google account and country. The public app is not yet confirmed.</p>
     </section>
     <div>
       <ol>
         <li>
-          <a href="https://groups.google.com/g/vivapantry-testers" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">1</span>Join the Google Group<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16L16 4M5 4H16V15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a href="https://groups.google.com/g/vivapantry-testers" data-track="join_group_click" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">1</span>Join the Google Group<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16L16 4M5 4H16V15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
           <p>Tap “Join group” to get access. You can choose “No email”.</p>
         </li>
         <li>
-          <a href="https://play.google.com/apps/testing/com.riaan.vivapantry" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">2</span>Become a tester<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16L16 4M5 4H16V15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a href="https://play.google.com/apps/testing/com.riaan.vivapantry" data-track="opt_in_click" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">2</span>Become a tester<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16L16 4M5 4H16V15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
           <p>Tap “Become a tester” on Google Play to confirm you’re in.</p>
         </li>
         <li>
-          <a href="https://play.google.com/store/apps/details?id=com.riaan.vivapantry" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">3</span>Install VivaPantry<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16L16 4M5 4H16V15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a href="https://play.google.com/store/apps/details?id=com.riaan.vivapantry" data-track="store_click" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">3</span>Install VivaPantry<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16L16 4M5 4H16V15" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
           <p>Tap “Install” on your Android phone. Try making a list for your next grocery run.</p>
         </li>
       </ol>
       <details><summary>App unavailable?</summary><p>Check that the Play Store is using the account you joined with. If you just joined, wait a few minutes and try again.</p></details>
-      <p class="thanks">Please stay in the group and the test for at least 14 days. Send me a WhatsApp message about how it went!</p>
+      <p class="thanks">Please stay opted into the test for at least 14 days if you are participating. Share feedback with our support team.</p>
+      <p><a href="/support/" data-track="support_click">Need help or want to give feedback?</a></p>
+      <p><a href="/en/">Back to website</a></p>
     </div>
   </main>
+  <script src="/site-ui.js" defer></script>
 </body>
 </html>
