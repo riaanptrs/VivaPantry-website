@@ -1,0 +1,21 @@
+.app-tour { border-top: 1px solid var(--line); }
+.app-tour h2 { margin: 0 0 32px; text-align: center; }
+.app-frames {
+  display: grid;
+  gap: 32px 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+}
+.app-frames figure { padding: 20px 12px; background: var(--green-soft); border-radius: 22px; }
+.app-frames figcaption { font-size: 1rem; color: var(--green-dark); font-weight: 650; }
+.app-frames a { display: block; border-radius: 18px; }
+.app-frames a:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+@media (max-width: 960px) {
+  .app-frames { grid-template-columns: repeat(2, minmax(0, 280px)); justify-content: center; }
+}
+@media (max-width: 540px) {
+  .app-frames { gap: 20px 10px; }
+  .app-frames figure { padding: 8px 6px 12px; border-radius: 14px; }
+  .app-frames img { border-radius: 9px; }
+  .app-frames figcaption { font-size: .875rem; }
+}

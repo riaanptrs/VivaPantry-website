@@ -75,8 +75,18 @@
     "heroTitle": "Planeje refeições com o que você já tem em casa.",
     "heroText": "Reúna sua despensa, receitas favoritas e lista de compras. Saiba o que preparar e o que ainda precisa comprar.",
     "secondaryCta": "Veja como funciona",
-    "previewAlt": "Tela inicial do VivaPantry com a próxima refeição, os ingredientes que faltam e o andamento das compras",
-    "previewCaption": "Captura do app com interface em inglês.",
+    "previewAlt": "Início do VivaPantry com torrada com abacate e ovo, dois itens acabando e o progresso das compras",
+    "previewCaption": "Confira a próxima refeição e o que falta comprar.",
+    "tour": {
+      "title": "Do mercado à mesa",
+      "zoom": "Ampliar tela",
+      "screens": [
+        { "id": "03-carrinho", "caption": "Marque o que já comprou", "alt": "Alface, ovos e queijo marcados como comprados na lista da semana" },
+        { "id": "04-receitas", "caption": "Veja o que dá para preparar", "alt": "Livro de receitas com três opções que têm todos os ingredientes disponíveis" },
+        { "id": "06-hoje", "caption": "Escolha a refeição do dia", "alt": "Plano de hoje com iogurte, frango ao limão com arroz e omelete de tomate e queijo" },
+        { "id": "07-preparo", "caption": "Siga o passo a passo", "alt": "Primeiro passo da receita de iogurte com aveia, com instruções para lavar e cortar 120 g de morango" }
+      ]
+    },
     "benefitsTitle": "Da despensa à lista de compras",
     "pantry": {
       "title": "Cozinhe com o que já tem em casa",
@@ -86,7 +96,7 @@
       "title": "Planeje suas compras a partir das refeições",
       "text": "Use as refeições planejadas para ver os ingredientes que faltam e marque os itens conforme for comprando.",
       "alt": "Tela de compras com itens agrupados por categoria",
-      "caption": "A lista agrupa os itens por categoria e mostra o que ainda falta comprar. Captura do app com interface em inglês."
+      "caption": "A lista agrupa os itens por categoria e mostra o que ainda falta comprar."
     },
     "receipts": {
       "title": "Aproveite suas notas fiscais",

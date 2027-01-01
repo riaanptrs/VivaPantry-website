@@ -187,7 +187,7 @@ ${alternateTags}
   <link rel="icon" type="image/png" href="${logoPath}">
   <link rel="apple-touch-icon" href="${logoPath}">
   <link rel="stylesheet" href="${stylesheetHref}">
-${schema}</head>
+${locale === 'pt-BR' && key === 'home' ? '  <link rel="stylesheet" href="/styles/telas-1035.css">\n' : ''}${schema}</head>
 <body data-marketing-page="${attr(key)}" data-locale="${attr(locale)}">
   <a class="skip-link" href="#main">${esc(nav.skipToContent)}</a>
   <header class="site-header">
@@ -288,15 +288,31 @@ function closingCTA(locale) {
  return `<section class="content-section closing-cta"><h2>${esc(t.closingTitle)}</h2><p>${esc(t.closingText)}</p><div class="hero-actions">${accessButton(locale,false)}${webButton(locale)}</div></section>`;
 }
 
-function screenshot({ name, width, height, smallWidth, sizes, alt, caption, hero = false }) {
+function screenshot({ name, width, height, smallWidth, sizes, alt, caption, zoom, hero = false }) {
   const base = `/assets/images/${name}`;
   return `<figure class="product-screenshot">
-    <picture>
+    ${zoom ? `<a href="${base}.png" aria-label="${attr(zoom + ': ' + caption)}">` : ''}<picture>
       <source type="image/webp" srcset="${base}-${smallWidth}.webp ${smallWidth}w, ${base}.webp ${width}w" sizes="${sizes}">
       <img src="${base}.png" width="${width}" height="${height}" alt="${attr(alt)}" decoding="async" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}>
-    </picture>
+    </picture>${zoom ? '</a>' : ''}
     <figcaption>${esc(caption)}</figcaption>
   </figure>`;
+}
+
+function brazilianScreen(id) {
+  return { name: `pt-BR/1035/vivapantry-${id}-pt-br`, width: 1080, height: 2340, smallWidth: 540 };
+}
+
+function appTour(tour) {
+  return `<section class="content-section app-tour" aria-labelledby="tour-title">
+      <h2 id="tour-title">${esc(tour.title)}</h2>
+      <div class="app-frames">
+        ${tour.screens.map(({ id, alt, caption }) => screenshot({
+          ...brazilianScreen(id), sizes: '(max-width: 540px) 44vw, 222px',
+          alt, caption, zoom: tour.zoom,
+        })).join('\n        ')}
+      </div>
+    </section>`;
 }
 
 function homeBody(locale) {
@@ -326,7 +342,7 @@ function homeBody(locale) {
         <p class="jump-link"><a href="#how-it-works">${esc(t.secondaryCta)} <span aria-hidden="true">↓</span></a></p>
       </div>
       <div class="hero-showcase">
-        ${screenshot({ name: 'app-home-en', width: 458, height: 994, smallWidth: 320, sizes: '(max-width: 600px) 235px, 248px', alt: t.previewAlt, caption: t.previewCaption, hero: true })}
+        ${screenshot({ ...(locale === 'pt-BR' ? brazilianScreen('01-inicio') : { name: 'app-home-en', width: 458, height: 994, smallWidth: 320 }), sizes: '(max-width: 600px) 235px, 248px', alt: t.previewAlt, caption: t.previewCaption, hero: true })}
       </div>
     </section>
     <section id="features" class="content-section benefit-section">
@@ -341,7 +357,7 @@ function homeBody(locale) {
             </div>
           </article>`).join('\n          ')}
         </div>
-        ${screenshot({ name: 'app-shopping-en', width: 480, height: 1489, smallWidth: 260, sizes: '222px', alt: t.shopping.alt, caption: t.shopping.caption })}
+        ${screenshot({ ...(locale === 'pt-BR' ? brazilianScreen('02-compras') : { name: 'app-shopping-en', width: 480, height: 1489, smallWidth: 260 }), sizes: '222px', alt: t.shopping.alt, caption: t.shopping.caption })}
       </div>
     </section>
     <section id="how-it-works" class="content-section walkthrough">
@@ -354,7 +370,7 @@ function homeBody(locale) {
         </li>`).join('\n        ')}
       </ol>
     </section>
-    <section class="content-section supporting-section">
+    ${t.tour ? appTour(t.tour) + '\n    ' : ''}<section class="content-section supporting-section">
       <h2>${esc(t.supportingTitle)}</h2>
       <div class="supporting-grid">
         ${t.supporting.map((item) => `<article>
